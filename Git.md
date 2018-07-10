@@ -136,10 +136,9 @@ A single Git repository can maintain multiple branches of development. The defau
 
 Branches are cheap and easy, so this is a good way to try something out.  
 
+# Using Git For Collaboration
 
-
-
-### 3. Cloning a Git Repository
+## Cloning a Repository
 
 Instead of creating a new repository, you can clone an existing one. 
 
@@ -149,6 +148,8 @@ Instead of creating a new repository, you can clone an existing one.
 My-Mac:ninas-project user$ git clone https://github.com/udacity/mws-restaurant-stage-1.git
 ```
 
+This creates a new directory containing a clone of the repository. The clone is on an equal footing with the original project, possessing its own copy of the original project's history.
+
 `git clone` is basically a combination of:
 
 - `git init` (create the local repository)
@@ -156,7 +157,31 @@ My-Mac:ninas-project user$ git clone https://github.com/udacity/mws-restaurant-s
 - `git fetch` (fetch all branches from that URL to your local repository)
 - `git checkout` (create all the files of the main branch in your working tree)
 
-## 4. Deleting a Git Repository
+## Pulling changes 
+
+Once you have made changes to a cloned repository and committed them, you can tell the owner of the original repository to pull changes
+
+- Go to the root directory of your repository with `cd <yourfilepath>
+- Merge the changes to the original repo `master` branch with `git pull <originalfilepath> master`
+
+The "pull" command thus performs two operations: it fetches changes from a remote branch, then merges them into the current branch. If changes have been made to the original master branch since it was cloned, the conflicts may have to be resolved manually. More info on Git Collaboration Page
+
+# Exploring History
+
+Git history is represented as a series of interrelated commits. `git log` command lists those commits. The first line of each git log entry also gives a name for the commit:
+
+```
+$ git log
+commit <commitname>
+Author: name <name@website.com>
+Date: Tue July 10 14:00:00 2018-0700
+```
+
+To see the details about a specific comment, use `git show <commitname>.
+
+Use `q` to exit the log.
+
+# Deleting a Git Repository
 
 Make sure you have an up to date backup and are absolutely sure that you're in the right place before running the command. 
 
@@ -167,11 +192,6 @@ My-Mac:ninas-project user$ rm -rf .git
 ```
 
 Alternatively, delete all `.git` folders in a project with command `find . -type f | grep -i "\.git" | xargs rm`. This will also delete all the `.git` folders and `.gitignore` files from all subfolders.
-
-***
-## Git Log
-To open, type `git log`
-To exit, type `q`
 
 *** 
 
