@@ -13,7 +13,7 @@ Date:   Tue May 16 17:18:22 2006 -0700
      merge-base: Clarify the comments on post processing.
 ```
 
-### Accessing Comment by Name
+### Accessing Commit by Name
 
 We can give this name to git show to see the details about this commit.
 
