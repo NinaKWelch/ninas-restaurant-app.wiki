@@ -166,7 +166,7 @@ Once you have made changes to a cloned repository and committed them, you can te
 
 The "pull" command thus performs two operations: it fetches changes from a remote branch, then merges them into the current branch. If changes have been made to the original master branch since it was cloned, the conflicts may have to be resolved manually. 
 
-More info on [Git Collaboration](https://github.com/NinaKWelch/ninas-reutaurant-app/wiki/Git-Collaboration) Wiki Page.
+More info on [Git Collaboration](https://github.com/NinaKWelch/ninas-reutaurant-app/wiki/Git-Collaboration) wiki page.
 
 # Exploring History
 
@@ -182,6 +182,8 @@ Date: Tue July 10 14:00:00 2018-0700
 To see the details about a specific comment, use `git show <commitname>.
 
 Use `q` to exit the log.
+
+More info on [Git History](https://github.com/NinaKWelch/ninas-reutaurant-app/wiki/Git-History) wiki page.
 
 # Deleting a Git Repository
 
