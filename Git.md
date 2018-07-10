@@ -39,13 +39,15 @@ My-Mac:ninas-project user$ git clone https://github.com/udacity/mws-restaurant-s
 
 ## 4. Deleting a Git Repository
 
+Make sure you have an up to date backup and are absolutely sure that you're in the right place before running the command. 
+
 - Open the directory you would like to delete and run `rm -rf .git`
 
 ```
 My-Mac:ninas-project user$ rm -rf .git
 ```
 
-Make sure you have an up to date backup and are absolutely sure that you're in the right place before running the command. 
+
 
 Alternatively, delete all `.git` folders in a project with command `find . -type f | grep -i "\.git" | xargs rm`. This will also delete all the `.git` folders and `.gitignore` files from all subfolders.
 
