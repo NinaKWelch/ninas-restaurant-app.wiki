@@ -1,4 +1,4 @@
-# Welcome to the ninas-reutaurant-app wiki!
+# Welcome to the ninas-restaurant-app wiki!
 
 ## Project Overview: Stage 1
 
