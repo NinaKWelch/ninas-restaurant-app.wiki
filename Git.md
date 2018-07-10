@@ -164,7 +164,7 @@ Once you have made changes to a cloned repository and committed them, you can te
 - Go to the root directory of your repository with `cd <yourfilepath>
 - Merge the changes to the original repo `master` branch with `git pull <originalfilepath> master`
 
-The "pull" command thus performs two operations: it fetches changes from a remote branch, then merges them into the current branch. If changes have been made to the original master branch since it was cloned, the conflicts may have to be resolved manually. More info on Git Collaboration Page
+The "pull" command thus performs two operations: it fetches changes from a remote branch, then merges them into the current branch. If changes have been made to the original master branch since it was cloned, the conflicts may have to be resolved manually. More info on [Git Collaboration](https://github.com/NinaKWelch/ninas-reutaurant-app/wiki/Git-Collaboration) Page
 
 # Exploring History
 
