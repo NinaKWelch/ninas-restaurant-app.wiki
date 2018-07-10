@@ -47,9 +47,22 @@ Make sure you have an up to date backup and are absolutely sure that you're in t
 My-Mac:ninas-project user$ rm -rf .git
 ```
 
-
-
 Alternatively, delete all `.git` folders in a project with command `find . -type f | grep -i "\.git" | xargs rm`. This will also delete all the `.git` folders and `.gitignore` files from all subfolders.
 
+***
+
+## workflow
+
+Your local repository consists of three "trees" maintained by git. 
+- `Working Directory` which holds the actual files
+- `Index` which acts as a staging area 
+- `HEAD` which points to the last commit you've made
+
+***
 
 
+*** 
+
+## Useful Links
+
+[Git -The Simple Guide](http://rogerdudler.github.io/git-guide/)
