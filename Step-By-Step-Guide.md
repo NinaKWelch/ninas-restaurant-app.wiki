@@ -13,13 +13,13 @@
 
 <head>
   <!-- Character encoding
-  https://en.wikipedia.org/wiki/UTF-8 -->
+       https://en.wikipedia.org/wiki/UTF-8 -->
   <meta charset="utf-8">
 
   <title>Restaurant Reviews</title>
 
   <!-- Control layout on mobile browsers
-  https://developer.mozilla.org/en-US/docs/Mozilla/Mobile/Viewport_meta_tag -->
+       https://developer.mozilla.org/en-US/docs/Mozilla/Mobile/Viewport_meta_tag -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- TODO: Add Google Fonts -->
@@ -33,7 +33,7 @@
 
 4. Move the `footer` element under the `main` element's closing tag
 
-5. Clean up the script tags and add `restaurant_info.js`
+5. Clean up the script tags
 
 ```
   <script src="js/dbhelper.js"></script>
@@ -45,6 +45,19 @@
 
 ```
 <!-- Link to the Google Maps API
-    https://developers.google.com/maps/documentation/javascript/tutorial -->
+     https://developers.google.com/maps/documentation/javascript/tutorial -->
 <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&libraries=places&callback=initMap" async defer></script>
 ```
+
+This is how the page looks with the Google Maps activated
+
+***
+
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,h_300/v1531319796/restaurant_reviews_2_qvoydr.png) 
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,h_300/v1531319923/restaurant_reviews_1_gc7s2s.png)
+
+***
+
+## Links
+
+- [Google Maps API Tutorial](https://developers.google.com/maps/documentation/javascript/tutorial)
