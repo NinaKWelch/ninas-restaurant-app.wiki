@@ -28,3 +28,4 @@ We've been looking at front end frameworks. But there are full stack frameworks 
 
 - [Object-oriented Design Patters](https://classroom.udacity.com/courses/ud711/lessons/75276e41-b4b7-462c-881b-bf465f28485b/concepts/94af4197-eb48-449a-be9f-f76cb4782ef4)
 - [JavaScript Design Patters](https://classroom.udacity.com/courses/ud989)
+- [Backbone Framework](https://classroom.udacity.com/courses/ud990)
