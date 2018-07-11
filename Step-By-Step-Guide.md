@@ -2,7 +2,7 @@
 
 1. Download or Clone [Google Maps branch of the project files](https://github.com/udacity/mws-restaurant-stage-1/tree/google-maps)
 
-2. Add document type declaration and the necessary head tags
+2. Add document type declaration and the necessary head tags for `index.html` and `restaurant.html`
 
 3. Fix the link to [Normalize.css](https://necolas.github.io/normalize.css/)
 
@@ -38,7 +38,6 @@
 ```
   <script src="js/dbhelper.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/restaurant_info.js"></script>
 ```
 
 6. Get a [Google Maps API key](https://developers.google.com/maps/documentation/javascript/get-api-key) and insert it into the [script tag for Google Maps](https://developers.google.com/maps/documentation/javascript/tutorial)
@@ -49,14 +48,22 @@
 <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&libraries=places&callback=initMap" async defer></script>
 ```
 
-This is how the page looks with the Google Maps activated
+7. Open command line terminal launch `SimpleHTTPServer` (for Python 3) from your local restaurant app root directory 
+
+```
+$ python3 -m http.server 8000
+```
+
+8. Visit the site in your browser at `http://localhost:8000`
+***
+
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,h_450/v1531326468/restaurant_reviews_1_b1thsl.png)
+
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,h_450/v1531326464/restaurant_reviews_2_mgxbri.png)     ![](http://res.cloudinary.com/ninaw/image/upload/c_scale,h_450/v1531326468/restaurant_reviews_3_nrmxtr.png)
 
 ***
 
-![](http://res.cloudinary.com/ninaw/image/upload/c_scale,h_300/v1531319796/restaurant_reviews_2_qvoydr.png) 
-![](http://res.cloudinary.com/ninaw/image/upload/c_scale,h_300/v1531319923/restaurant_reviews_1_gc7s2s.png)
 
-***
 
 ## Links
 
