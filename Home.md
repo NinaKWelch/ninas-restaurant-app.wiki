@@ -42,6 +42,7 @@ Most of the code in this project has been written to the ES6 JavaScript specific
        Python 2: `python -m SimpleHTTPServer 8000` 
        Python 3: `python3 -m http.server 8000`
     2. Visit the site in your browser at `http://localhost:8000`
+    3. To exit SimpleHTTPServer, press `Control` + `C`
 
 2. Convert the provided site to use a responsive design .
     1. Bootstrap and other CSS frameworks should not be used; all responsiveness should be done with CSS.
