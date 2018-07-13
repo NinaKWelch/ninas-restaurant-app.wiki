@@ -79,6 +79,8 @@ I have chosen [Roboto](https://fonts.google.com/specimen/Roboto) and [Open Sans]
 
 To start with, I will add some global resets as well as [box-sizing](https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing) to the box model. 
 
+To see the map, we need to add a height.
+
 ```
 /* Global Styles */
 * {
@@ -100,6 +102,10 @@ body {
 
 img {
   width: 100%;
+}
+
+#map {
+  height: 340px;
 }
 ```
 
