@@ -63,7 +63,18 @@ $ python3 -m http.server 8000
 
 ***
 
+## Style Guide
+
+
+
+
+
+Let's start by adding some global styles.
+
+
 ## Flexbox
+
+I'll be using [Flexbox](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Basic_Concepts_of_Flexbox) to make the layout [responsive](https://developer.mozilla.org/de/docs/Web_Development/Mobile/Responsive_design).
 
 ***
 
@@ -71,3 +82,10 @@ $ python3 -m http.server 8000
 ## Links
 
 - [Google Maps API Tutorial](https://developers.google.com/maps/documentation/javascript/tutorial)
+- [Complete Guide to Flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)
+- [Responsive Web Design Basics](https://developers.google.com/web/fundamentals/design-and-ux/responsive/)
+- [The building blocks of responsive design](https://developer.mozilla.org/en-US/Apps/Progressive/Responsive/responsive_design_building_blocks)
+- [Progressive Web Apps - MDN](https://developer.mozilla.org/en-US/Apps/Progressive)
+- [Progressive Web Apps - Google](https://developers.google.com/web/progressive-web-apps/)
+- [Lighthouse](https://developers.google.com/web/tools/lighthouse/)
+- [Progressive App Builder](https://www.pwabuilder.com/)
