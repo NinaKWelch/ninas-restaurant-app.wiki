@@ -22,8 +22,6 @@
        https://developer.mozilla.org/en-US/docs/Mozilla/Mobile/Viewport_meta_tag -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!-- TODO: Add Google Fonts -->
-
   <!-- Fix issues with default styles on different browsers -->
   <link href="https://necolas.github.io/normalize.css/latest/normalize.css" rel="stylesheet">
 
@@ -128,60 +126,59 @@ I'll be using [Flexbox](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Fle
 Starting with the `index.html` page, let's add some flex classes. I have also adjusted some of the elements.
 
 ```
-    <!-- Beginning header -->
-    <header>
-      <!-- Beginning nav -->
-      <nav>
+<!-- Beginning header -->
+<header>
+    <!-- Beginning nav -->
+    <nav>
         <h1><a href="/">Restaurant Reviews</a></h1>
-      </nav>
-      <!-- End nav -->
+    </nav>
+    <!-- End nav -->
 
-      <div class="flex-container">
+    <div class="flex-container">
         <!-- Beginning map -->
         <section id="map-container" class="flex-item">
-          <div id="map"></div>
+            <div id="map"></div>
         </section>
         <!-- Ending map -->
 
         <!-- Beginning search filters -->
         <aside class="flex-item">
-          <h3>Filter Results:</h3>
+            <h3>Filter Results:</h3>
 
-          <div class="filter-options flex-container">
-            <!-- Beginning location filter -->
-            <select id="neighborhoods-select" class="flex-item" name="neighborhoods" onchange="updateRestaurants()">
-              <option value="all">All Neighborhoods</option>
-            </select>
-            <!-- End location filter -->
+            <div class="filter-options flex-container">
+                <!-- Beginning location filter -->
+                <select id="neighborhoods-select" class="flex-item" name="neighborhoods" onchange="updateRestaurants()">
+                    <option value="all">All Neighborhoods</option>
+                </select>
+                <!-- End location filter -->
 
-            <!-- Beginning cuisine filter -->
-            <select id="cuisines-select" class="flex-item" name="cuisines" onchange="updateRestaurants()">
-              <option value="all">All Cuisines</option>
-            </select>
-            <!-- End cuisine filter -->
-          </div><!-- /.flex-container -->
+                <!-- Beginning cuisine filter -->
+                <select id="cuisines-select" class="flex-item" name="cuisines" onchange="updateRestaurants()">
+                    <option value="all">All Cuisines</option>
+                </select>
+                <!-- End cuisine filter -->
+            </div><!-- /.flex-container -->
         </aside>
         <!-- End search filters -->
-      </div>
+    </div>
+</header><!-- /.flex-container -->
+<!-- End header -->
 
-    </header>
-    <!-- End header -->
-
-    <!-- Beginning main -->
-    <main id="maincontent">
-      <!-- Beginning restaurant list -->
-      <article>
+<!-- Beginning main -->
+<main id="maincontent">
+    <!-- Beginning restaurant list -->
+    <article>
         <ul id="restaurants-list" class="flex-container"></ul>
-      </article>
-      <!-- End restaurant list -->
-    </main>
-    <!-- End main -->
+    </article>
+    <!-- End restaurant list -->
+</main>
+<!-- End main -->
 
-    <!-- Beginning footer -->
-    <footer id="footer">
-      <p>Copyright (c) 2017 <a href="/"><strong>Restaurant Reviews</strong></a> All Rights Reserved.</p>
-    </footer>
-    <!-- End footer -->
+<!-- Beginning footer -->
+<footer id="footer">
+    <p>Copyright (c) 2017 <a href="/"><strong>Restaurant Reviews</strong></a> All Rights Reserved.</p>
+</footer>
+<!-- End footer -->
 ```
 
 ### Restaurant.html
@@ -189,67 +186,67 @@ Starting with the `index.html` page, let's add some flex classes. I have also ad
 Then the same for `restaurant.html`.
 
 ```
-    <!-- Beginning header -->
-    <header>
-      <!-- Beginning nav -->
-      <nav>
+<!-- Beginning header -->
+<header>
+    <!-- Beginning nav -->
+    <nav>
         <h1><a href="/">Restaurant Reviews</a></h1>
-      </nav>
-      <!-- End nav -->
+    </nav>
+    <!-- End nav -->
 
-      <!-- Beginning breadcrumb -->
-        <ul id="breadcrumb" class="flex-container">
-            <li><a href="/">Home</a></li>
-        </ul>
-        <!-- End breadcrumb -->
-    </header>
-    <!-- End header -->
+    <!-- Beginning breadcrumb -->
+    <ul id="breadcrumb" class="flex-container">
+        <li><a href="/">Home</a></li>
+    </ul>
+    <!-- End breadcrumb -->
+</header>
+<!-- End header -->
 
-    <!-- Beginning main -->
-    <main id="maincontent" class="flex-container">
-      <!-- Beginning restaurant -->
+<!-- Beginning main -->
+<main id="maincontent" class="flex-container">
+    <!-- Beginning restaurant -->
         <div class="flex-item">
             <div class="flex-container">
-              <!-- Beginning restaurant location -->
-              <section id="map-container" class="flex-item">
-                <div id="map"></div>
-              </section>
-              <!-- End restaurant location -->
+                <!-- Beginning restaurant location -->
+                <section id="map-container" class="flex-item">
+                    <div id="map"></div>
+                </section>
+                <!-- End restaurant location -->
 
-              <!-- Beginning restaurant info -->
-              <section id="restaurant-container" class="flex-item">
-                  <div class="flex-container">
-                    <h3 id="restaurant-name" class="flex-item"></h2>
-                    <img id="restaurant-img" class="flex-item">
-                    <h5 id="restaurant-cuisine" class="flex-item"></h5>
-                    <p id="restaurant-address" class="flex-item"></p>
+                <!-- Beginning restaurant info -->
+                <section id="restaurant-container" class="flex-item">
+                    <div class="flex-container">
+                        <h3 id="restaurant-name" class="flex-item"></h2>
+                        <img id="restaurant-img" class="flex-item">
+                        <h5 id="restaurant-cuisine" class="flex-item"></h5>
+                        <p id="restaurant-address" class="flex-item"></p>
                     <div class="flex-item">
                         <h4>Opening times:</h4>
 
                         <table id="restaurant-hours" class="flex-container"></table>
                     </div><!-- /.flex-item-->
-                  </div><!-- /.flex-container-->
-              </section>
-              <!-- End restaurant info -->
+                </div><!-- /.flex-container-->
+            </section>
+            <!-- End restaurant info -->
 
             </div><!-- /.flex-container-->
         </div><!-- /.flex-item-->
-      <!-- End restaurant -->
+    <!-- End restaurant -->
 
-        <!-- Beginning reviews -->
-        <section id="reviews-container" class="flex-item">
-          <ul id="reviews-list" class="flex-container"></ul>
-        </section>
-        <!-- End reviews -->
+    <!-- Beginning reviews -->
+    <section id="reviews-container" class="flex-item">
+        <ul id="reviews-list" class="flex-container"></ul>
+    </section>
+    <!-- End reviews -->
         
-    </main>
-    <!-- End main -->
+</main>
+<!-- End main -->
 
-    <!-- Beginning footer -->
-    <footer id="footer">
-      <p>Copyright (c) 2017 <a href="/"><strong>Restaurant Reviews</strong></a> All Rights Reserved.</p>
-    </footer>
-    <!-- End footer -->
+<!-- Beginning footer -->
+<footer id="footer">
+    <p>Copyright (c) 2017 <a href="/"><strong>Restaurant Reviews</strong></a> All Rights Reserved.</p>
+</footer>
+<!-- End footer -->
 ```
 
 ***
