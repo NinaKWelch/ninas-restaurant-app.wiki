@@ -359,10 +359,6 @@ createRestaurantHTML = (restaurant) => {
 On the mobile phones, the basic styles for the list of restaurants will be: 
 
 ```
-.flex-item {
-    width: 100%; /* default width */
-}
-
 .flex-item-1 {
   order: 1; /* first in line */
   width: 70%;
@@ -440,8 +436,61 @@ On the mobile phones, the basic styles for the list of restaurants will be:
 
 ## Main header
 
-On `index.html`, the `<header>` tag includes the app name, map and the filter section.
- 
+On `index.html`, the `<header>` tag includes the app name, map and the filter section. Let's style each of them.
+
+### Main nav
+
+Here is the `nav` element with some classes added for styling (including a new `flex-container-center` class).
+
+```
+<nav class="main-nav flex-container-center">
+        <h1 class="brand"><a href="/"><span>Restaurant</span> Reviews</a></h1>
+</nav>
+``` 
+
+And the styles:
+
+```
+.flex-container,
+.flex-container-center {
+  display: flex; /* inline-flex container for all its direct children */
+    flex-flow: row wrap; /* flex-items will wrap onto multiple lines */
+}
+
+.flex-container {
+    justify-content: flex-start; /* items are evenly distributed in the line */
+}
+
+.flex-container-center {
+    justify-content: center; /* items are centered */
+}
+
+/* Navigantion */
+.main-nav {
+  background-color: #699;
+  height: 60px;
+  border-bottom: 3px solid   #ffc;
+}
+
+.brand {
+  /* Google fonts Roboto, 100, 300, 400, 500 */
+  font-family: 'Roboto', sans-serif;
+  font-size: 1.5em;
+}
+
+.brand a,
+.brand a:hover {
+  color: #fdfdfd;
+  font-weight: 500;
+}
+
+.brand a span,
+.brand a span:hover {
+  color: #ffc;
+  font-weight: 300;
+}
+```
+
 
 ***
 
