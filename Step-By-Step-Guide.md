@@ -224,7 +224,7 @@ Then the same for `restaurant.html`.
                     <div class="flex-container">
                         <h3 id="restaurant-name" class="flex-item"></h2>
                         <img id="restaurant-img" class="flex-item">
-                        <h5 id="restaurant-cuisine" class="flex-item"></h5>
+                        <h4 id="restaurant-cuisine" class="flex-item"></h4>
                         <p id="restaurant-address" class="flex-item"></p>
                     <div class="flex-item">
                         <h4>Opening times:</h4>
@@ -281,14 +281,16 @@ For a responsive site, we want to make the code more flexible and semantic. The 
 <!-- Beginning restaurant list -->
 <article>
         <ul id="restaurants-list" class="flex-container">
-                <li class="flex-item">
+                <li class="restaurants-listing flex-item">
                         <a href="./restaurant.html?id=1" class="flex-container">
-                                <img class="restaurant-img" src="/img/1.jpg" class="flex-item-2">
-                                <h3 class="flex-item-1">Restaurant name</h3>
-                                <h4 class="flex-item-1">Cuisine</h4>
-                                <h5 class="flex-item-3">Neighborhood</5>
-                                <p class="flex-item-3">Address</p>
-                                <button class="flex-item-3">View Details</button>
+                                <img src="/img/1.jpg" class="listing-img flex-item-3">
+                                <h3 class="listing-name flex-item-1">Restaurant name</h3>
+                                <h4 class="listing-cuisine flex-item-2">Cuisine</h4>
+                                <div class="flex-item-4">
+                                        <h5 class="listing-area">Neigborhood</5>
+                                        <p class="listing-address">Address</p>
+                                        <button class="listing-info">View Details</button>
+                                </div>
                         </a>                    
                 </li>
         </ul>
@@ -296,7 +298,7 @@ For a responsive site, we want to make the code more flexible and semantic. The 
 <!-- End restaurant list -->
 ```
 
-Let's also add these new flex-item classes to the `style.css`. 
+Let's also add these new classes to the `style.css`. 
 
 ```
 .flex-item,
@@ -308,15 +310,14 @@ Let's also add these new flex-item classes to the `style.css`.
 
 .flex-item-1 {
     order: 1; /* first in line */
-  }
+}
 
-  .flex-item-2 {
+.flex-item-2 {
     order: 2; /* second in line */
-  }
+}
 
-  .flex-item-3 {
+.flex-item-3 {
     order: 3; /* third in line */
-  }
 }
 ```
 
@@ -328,7 +329,7 @@ Lastly, we have to make the changes in the `main.js`
  */
 createRestaurantHTML = (restaurant) => {
   const li = document.createElement('li');
-  li.className = 'flex-item'; // add a flex-item class to list item
+  li.className = 'restaurant-listing flex-item'; // add a flex-item class to list item
 
   const restaurantLink = document.createElement('a'); // wrap the contents of the list item in a link
   restaurantLink.className = 'flex-container'; // add a flex-container class to list item
@@ -336,39 +337,47 @@ createRestaurantHTML = (restaurant) => {
   li.append(restaurantLink);
 
   const image = document.createElement('img');
-  image.className = 'restaurant-img flex-item-2'; // add a flex-item-2 class to image
+  image.className = 'listing-img flex-item-2'; // add a flex-item-2 class to image
   image.src = DBHelper.imageUrlForRestaurant(restaurant);
   restaurantLink.append(image);
 
   const name = document.createElement('h3');
-  name.className = 'flex-item-1'; // add a flex-item-1 class to name
+  name.className = 'listing-name flex-item-1'; // add a flex-item-1 class to name
   name.innerHTML = restaurant.name;
   restaurantLink.append(name);
 
-  const cuisine = document.createElement('h4');
-  cuisine.className = 'flex-item-1'; // add a flex-item-1 class to cuisine
-  cuisine.innerHTML = restaurant.cuisine_type;
-  restaurantLink.append(cuisine);
+  const cuisineType = document.createElement('h4');
+  cuisineType.className = 'listing-cuisine flex-item-1'; // add a flex-item-1 class to cuisine
+  cuisineType.innerHTML = restaurant.cuisine_type;
+  restaurantLink.append(cuisineType);
 
   const neighborhood = document.createElement('h5');
-  neighborhood.className = 'flex-item-3'; // add a flex-item-3 class to neighborhood
+  neighborhood.className = 'listing-area flex-item-3'; // add a flex-item-3 class to neighborhood
   neighborhood.innerHTML = restaurant.neighborhood;
   restaurantLink.append(neighborhood);
 
   const address = document.createElement('p');
-  address.className = 'flex-item-3'; // add a flex-item-3 class to address
+  address.className = 'listing-address flex-item-3'; // add a flex-item-3 class to address
   address.innerHTML = restaurant.address;
   restaurantLink.append(address);
 
   const more = document.createElement('button');
-  more.className = 'flex-item-3'; // add a flex-item-3 class to button
+  more.className = 'listing-info flex-item-3'; // add a flex-item-3 class to button
   more.innerHTML = 'View Details';
   restaurantLink.append(more)
 
   return li
 }
 ```
+### Mobile layout
 
+On the mobile phones, the basic `ccs` for the list of restaurants will be: 
+
+
+
+## Restaurant Page
+
+Next, lets use these new flex-item classes in the  
 
 ***
 
