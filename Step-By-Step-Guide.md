@@ -104,8 +104,14 @@ img {
   width: 100%;
 }
 
+h1,
+h2,
+h3 {
+  text-transform: uppercase;
+}
+
 #map {
-  height: 340px;
+  height: 340px; /* needs to have height to be seen */
 }
 ```
 
@@ -298,46 +304,20 @@ For a responsive site, we want to make the code more flexible and semantic. The 
 <!-- End restaurant list -->
 ```
 
-Let's also add these new classes to the `style.css`. 
+Based on this layout, we have to make the changes in the `createRestaurantHTML` function in `main.js`.
 
 ```
-.flex-item,
-.flex-item-1,
-.flex-item-2,
-.flex-item-3 {
-    width: 100%; /* default width */
-}
-
-.flex-item-1 {
-    order: 1; /* first in line */
-}
-
-.flex-item-2 {
-    order: 2; /* second in line */
-}
-
-.flex-item-3 {
-    order: 3; /* third in line */
-}
-```
-
-Lastly, we have to make the changes in the `main.js`
-
-```
-/**
- * Create restaurant HTML.
- */
 createRestaurantHTML = (restaurant) => {
   const li = document.createElement('li');
   li.className = 'restaurant-listing flex-item'; // add a flex-item class to list item
 
   const restaurantLink = document.createElement('a'); // wrap the contents of the list item in a link
-  restaurantLink.className = 'flex-container'; // add a flex-container class to list item
   restaurantLink.href = DBHelper.urlForRestaurant(restaurant);
+  restaurantLink.className = 'flex-container'; // add a flex-container class to list item
   li.append(restaurantLink);
 
   const image = document.createElement('img');
-  image.className = 'listing-img flex-item-2'; // add a flex-item-2 class to image
+  image.className = 'listing-img flex-item-3'; // add a flex-item-3 class to image
   image.src = DBHelper.imageUrlForRestaurant(restaurant);
   restaurantLink.append(image);
 
@@ -347,37 +327,121 @@ createRestaurantHTML = (restaurant) => {
   restaurantLink.append(name);
 
   const cuisineType = document.createElement('h4');
-  cuisineType.className = 'listing-cuisine flex-item-1'; // add a flex-item-1 class to cuisine
+  cuisineType.className = 'listing-cuisine flex-item-2'; // add a flex-item-2 class to cuisine
   cuisineType.innerHTML = restaurant.cuisine_type;
   restaurantLink.append(cuisineType);
 
+  const more = document.createElement('div');
+  more.className = 'flex-item-4'; // add a flex-item-4 class to rest of the info
+  restaurantLink.append(more);
+
   const neighborhood = document.createElement('h5');
-  neighborhood.className = 'listing-area flex-item-3'; // add a flex-item-3 class to neighborhood
+  neighborhood.className = 'listing-area';
   neighborhood.innerHTML = restaurant.neighborhood;
-  restaurantLink.append(neighborhood);
+  more.append(neighborhood);
 
   const address = document.createElement('p');
-  address.className = 'listing-address flex-item-3'; // add a flex-item-3 class to address
+  address.className = 'listing-address';
   address.innerHTML = restaurant.address;
-  restaurantLink.append(address);
+  more.append(address);
 
-  const more = document.createElement('button');
-  more.className = 'listing-info flex-item-3'; // add a flex-item-3 class to button
-  more.innerHTML = 'View Details';
-  restaurantLink.append(more)
+  const info = document.createElement('button');
+  info.className = 'listing-info';
+  info.innerHTML = 'View Details';
+  more.append(info);
 
   return li
 }
 ```
+
 ### Mobile layout
 
-On the mobile phones, the basic `ccs` for the list of restaurants will be: 
+On the mobile phones, the basic styles for the list of restaurants will be: 
 
+```
+.flex-item {
+    width: 100%; /* default width */
+}
 
+.flex-item-1 {
+  order: 1; /* first in line */
+  width: 70%;
+}
 
-## Restaurant Page
+.flex-item-2 {
+  order: 2; /* second in line */
+  width: 30%;
+}
 
-Next, lets use these new flex-item classes in the  
+.flex-item-3 {
+  order: 3; /* third in line */
+  width: 40%;
+}
+
+.flex-item-4 {
+  order: 3; /* third in line */
+  width: 60%;
+}
+
+/*
+* Restaurant listings
+*/
+
+.restaurant-listing a {
+  margin: 0 0.5em 1em;
+  background-color: #fdfdfd;
+  color: #666;
+
+}
+.restaurant-listing a:hover {
+    -webkit-box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.1), 0 6px 20px 0 rgba(0, 0, 0, 0.1);
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.1), 0 6px 20px 0 rgba(0, 0, 0, 0.1);
+}
+
+.listing-img {
+  border-left: 3px solid #f96;
+}
+
+.listing-name,
+.listing-cuisine {
+  border-top: 2px solid #f96;
+  padding: 0.4em 0 0.4em 0.4em;
+  font-size: 0.9em;
+  font-weight: 400;
+}
+
+.listing-name {
+  background-color: #f96;
+  border-bottom-right-radius: 15px;
+  text-align: left;
+  color: #fdfdfd;
+}
+
+.listing-cuisine {
+  font-weight: 400;
+}
+
+.listing-area {
+  color: #699;
+  font-size: 0.85em;
+  line-height: 3em;
+}
+
+.listing-address {
+  font-size: 0.85em;
+  line-height: 1.5em;
+  padding: 0 1em;
+}
+
+.listing-info {
+    display: none; /* Don't show the info button on small screens */
+}
+```
+
+## Main header
+
+On `index.html`, the `<header>` tag includes the app name, map and the filter section.
+ 
 
 ***
 
