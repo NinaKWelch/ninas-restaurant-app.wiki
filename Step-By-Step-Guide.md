@@ -115,7 +115,7 @@ select {
 }
 
 #map {
-  height: 340px; /* needs to have height to be seen */
+  height: 300px; /* needs to have height to be seen */
 }
 ```
 
@@ -192,7 +192,7 @@ Starting with the `index.html` page, let's add some flex classes. I have also ad
 
 <!-- Beginning footer -->
 <footer id="footer">
-    <p>Copyright (c) 2017 <a href="/"><strong>Restaurant Reviews</strong></a> All Rights Reserved.</p>
+    <p>Copyright (c) 2017 <a href="/"><strong>Restaurant Reviews</strong></a><br> All Rights Reserved.</p>
 </footer>
 <!-- End footer -->
 ```
@@ -289,7 +289,7 @@ For a responsive site, we want to make the code more flexible and semantic. The 
 
 ```
 <!-- Beginning restaurant list -->
-<article>
+<article class="restaurant-selection">
         <ul id="restaurants-list" class="flex-container">
                 <li class="restaurants-listing flex-item">
                         <a href="./restaurant.html?id=1" class="flex-container">
@@ -387,15 +387,19 @@ On the mobile phones, the basic styles for the list of restaurants will be:
 * Restaurant listings
 */
 
+.restaurant-selection {
+  margin: 1.5em 0.5em 0.5em;
+}
+
 .restaurant-listing a {
-  margin: 0 0.5em 1em;
+  margin-bottom: 1em;
   background-color: #fdfdfd;
   color: #666;
 
 }
 .restaurant-listing a:hover {
-    -webkit-box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.1), 0 6px 20px 0 rgba(0, 0, 0, 0.1);
-        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.1), 0 6px 20px 0 rgba(0, 0, 0, 0.1);
+     -webkit-box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
 }
 
 .listing-img {
@@ -549,7 +553,8 @@ For he styles, I start with the mobile layout.
 .filter-options {
   background-color:  #ffc;
   padding: 1em 1.3em;
-
+     -webkit-box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
 }
 
 .filter-title {
@@ -577,6 +582,29 @@ For he styles, I start with the mobile layout.
 }
 
 ```
+
+## Footer
+
+Footer has some global styles including links.
+
+```
+a {
+  color: #9cc;
+}
+
+a: hover {
+  color: #366;
+}
+
+footer {
+  padding: 2em 0;
+  background-color: #366;
+  font-size: 0.85em;
+  color: #fdfdfd;
+}
+```
+
+This is all for the **home page** on mobile.
 
 *** 
 
