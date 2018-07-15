@@ -110,6 +110,10 @@ h3 {
   text-transform: uppercase;
 }
 
+select {
+  font-family: inherit;
+}
+
 #map {
   height: 340px; /* needs to have height to be seen */
 }
@@ -434,11 +438,11 @@ On the mobile phones, the basic styles for the list of restaurants will be:
 }
 ```
 
-## Main header
+## Main Header
 
 On `index.html`, the `<header>` tag includes the app name, map and the filter section. Let's style each of them.
 
-### Main nav
+### Main Nav
 
 Here is the `nav` element with some classes added for styling (including a new `flex-container-center` class).
 
@@ -491,8 +495,90 @@ And the styles:
 }
 ```
 
+### Map
 
-***
+### Filters
+
+I'll be using some [Font Awesome](https://fontawesome.com/) icons for the filters. To do so, we need a link to them in the head of the document.
+
+```
+  <head>
+    ...
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.1.0/css/all.css" integrity="sha384-lKuwvrZot6UHsBSfcMvOkWwlCMgc0TaWr+30HWe3a4ltaBwTZhyTEggF5tJv8tbt" crossorigin="anonymous">
+
+    ...
+</head>
+```
+
+Next, let's add the icons and make some other changes in tags and classes to make the filter responsive.
+
+```
+<aside class="filter-options flex-item">
+        <h2 class="filter-title">Restaurant Filter</h2>
+
+        <div class="flex-container-center">
+                <!-- Beginning location filter -->
+                <div class="flex-item">
+                        <i class="fas fa-map-marker-alt"></i>
+
+                        <select id="neighborhoods-select" class="filter-area" name="neighborhoods" onchange="updateRestaurants()">
+                                <option value="all">All Neighborhoods</option>
+                        </select>
+                </div>
+                <!-- End location filter -->
+
+                <!-- Beginning cuisine filter -->
+                <div class="flex-item">
+                        <i class="fas fa-utensils"></i>
+
+                        <select id="cuisines-select" class="filter-cuisine" name="cuisines" onchange="updateRestaurants()">
+                                <option value="all">All Cuisines</option>
+                        </select>
+                </div>
+                <!-- End cuisine filter -->
+        </div><!-- /.flex-container-center -->
+</aside>
+```
+
+For he styles, I start with the mobile layout.
+
+```
+/* Filters */
+
+.filter-options {
+  background-color:  #ffc;
+  padding: 1em 1.3em;
+
+}
+
+.filter-title {
+  display: none;
+}
+
+.filter-area,
+.filter-cuisine {
+  width: 80%;
+  padding: 0.6em;
+  text-align: left;
+}
+
+.filter-area {
+  margin-bottom: 0.5em;
+}
+
+/* Font awesome icons */
+.fas {
+  background-color: #699;
+  padding: 0.3em 0.4em;
+  border-radius: 50%;
+  font-size: 1.5em;
+  color: #fdfdfd;
+}
+
+```
+
+*** 
 
 
 ## Links
