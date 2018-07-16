@@ -608,7 +608,7 @@ This is all for the **home page** on mobile.
 
 *** 
 
-![](http://res.cloudinary.com/ninaw/image/upload/c_scale,h_450/v1531745971/restaurant_reviews_4_ml6pv1.png)![](http://res.cloudinary.com/ninaw/image/upload/c_scale,h_450/v1531745963/restaurant_reviews_5_perl9s.png)![](http://res.cloudinary.com/ninaw/image/upload/c_scale,h_450/v1531745970/restaurant_reviews_6_o2pvxq.png)
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,h_350/v1531745971/restaurant_reviews_4_ml6pv1.png)![](http://res.cloudinary.com/ninaw/image/upload/c_scale,h_350/v1531745963/restaurant_reviews_5_perl9s.png)![](http://res.cloudinary.com/ninaw/image/upload/c_scale,h_350/v1531745970/restaurant_reviews_6_o2pvxq.png)
 
 ***
 
