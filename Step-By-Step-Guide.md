@@ -727,13 +727,13 @@ Let's add some classes:
 
 ```
 <!-- Beginning restaurant info -->
-<section id="restaurant-container" class="restaurant-info flex-item">
-        <div class="flex-container">
-                <h3 id="restaurant-name" class="flex-item"></h3>
-                <h4 id="restaurant-cuisine" class="flex-item"></h4>
-                <address id="restaurant-address" class="flex-item"></address>
-                <div class="flex-item">
-                        <h4>Opening times:</h4>
+        <section id="restaurant-container" class="restaurant-info flex-item">
+                <div class="flex-container">
+                        <h3 id="restaurant-name" class="name flex-item"></h3>
+                        <h4 id="restaurant-cuisine" class="cuisine flex-item"></h4>
+                        <address id="restaurant-address" class="address flex-item"></address>
+                        <div class="opening-times flex-item">
+                                <h4>Opening times:</h4>
 
                         <table id="restaurant-hours" class="flex-container"></table>
                 </div><!-- /.flex-item-->
@@ -742,13 +742,55 @@ Let's add some classes:
 <!-- End restaurant info -->
 
 <!-- Beginning restaurant location -->
-        <section id="map-container" class="flex-item">
-                <div id="map" class="restaurant-map"></div>
-        </section>
+<section id="map-container" class="flex-item">
+        <div id="map" class="restaurant-map"></div>
+</section>
 <!-- End restaurant location -->
 ```
 
-And som
+And then some styles:
+
+```
+.restaurant-info {
+  background-color: #fdfdfd;
+  border-top: 1px solid #dcdcdc;
+  padding: 1em 1.5em;
+}
+
+.name {
+  line-height: 2em;
+}
+
+.cuisine {
+  color: #699;
+  line-height: 1.5em;
+  padding-bottom: 0.5em;
+}
+
+.address {
+  border-bottom: 1px solid #dcdcdc;
+  font-size: 0.85em;
+  padding-bottom: 1em;
+}
+
+.opening-times {
+  color: #999;
+  font-size: 0.8em;
+}
+
+.opening-times h4,
+.opening-times td {
+  text-align: left;
+}
+
+.opening-times h4 {
+  line-height: 3em;
+}
+
+.opening-times td:first-of-type {
+  width: 85px;
+}
+```
 
 ***
 
