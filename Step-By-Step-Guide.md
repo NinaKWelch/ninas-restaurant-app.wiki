@@ -640,6 +640,7 @@ a: hover {
 footer {
   padding: 2em 0;
   background-color: #366;
+  border-top: 1px solid  #fdfdfd;
   font-size: 0.85em;
   color: #fdfdfd;
 }
@@ -660,9 +661,10 @@ This is all for the **home page** on mobile.
 
 Let's make the reviews section HTML more semantic. This is how it should look:
 
-
 ```
 <article id="reviews-container" class="reviews flex-item">
+         <h2 class="reviews-title">Reviews</h2>
+
          <ul id="reviews-list" class="flex-container">
                  <li class="reviews-listings flex-item">
                          <section class="flex-container">
@@ -676,9 +678,16 @@ Let's make the reviews section HTML more semantic. This is how it should look:
 </article>
 ```
 
-To make this render dynamically, we need to change the code in `restaurant_info.js`
+To make this render dynamically, we need to change the code in `restaurant_info.js`. 
 
 ```
+fillReviewsHTML = (reviews = self.restaurant.reviews) => {
+  const container = document.getElementById('reviews-container');
+  const title = document.createElement('h2');
+  title.className = 'reviews-title';
+  ...
+}
+
 createReviewHTML = (review) => {
   const li = document.createElement('li');
   li.className = 'reviews-listings flex-item';
@@ -710,6 +719,41 @@ createReviewHTML = (review) => {
   return li;
 }
 ```
+### Restaurant Info
+
+I've moved the restaurant info section and the map to the bottom of the page as this is a reviews site, so the reviews should be first. 
+
+Let's add some classes:
+
+```
+<!-- Beginning restaurant info -->
+<section id="restaurant-container" class="restaurant-info flex-item">
+        <div class="flex-container">
+                <h3 id="restaurant-name" class="flex-item"></h3>
+                <h4 id="restaurant-cuisine" class="flex-item"></h4>
+                <address id="restaurant-address" class="flex-item"></address>
+                <div class="flex-item">
+                        <h4>Opening times:</h4>
+
+                        <table id="restaurant-hours" class="flex-container"></table>
+                </div><!-- /.flex-item-->
+        </div><!-- /.flex-container-->
+</section>
+<!-- End restaurant info -->
+
+<!-- Beginning restaurant location -->
+        <section id="map-container" class="flex-item">
+                <div id="map" class="restaurant-map"></div>
+        </section>
+<!-- End restaurant location -->
+```
+
+And som
+
+***
+
+***
+
 ## Links
 
 - [Google Maps API Tutorial](https://developers.google.com/maps/documentation/javascript/tutorial)
