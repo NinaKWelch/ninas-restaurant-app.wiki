@@ -357,7 +357,6 @@ TBC
 Based on this layout, we have to make the changes in the `createRestaurantHTML` function in `main.js`.
 
 ```
-createRestaurantHTML = (restaurant) => {
   const li = document.createElement('li');
   li.className = 'restaurant-listing flex-item'; // add a flex-item class to list item
 
@@ -382,7 +381,7 @@ createRestaurantHTML = (restaurant) => {
   restaurantLink.append(cuisineType);
 
   const more = document.createElement('div');
-  more.className = 'flex-item-4'; // add a flex-item-4 class to rest of the info
+  more.className = 'more-info flex-item-4'; // add a flex-item-4 class to rest of the info
   restaurantLink.append(more);
 
   const neighborhood = document.createElement('h5');
@@ -416,22 +415,18 @@ On the mobile phones, the basic styles for the list of restaurants will be:
 ```
 .flex-item-1 {
   order: 1; /* first in line */
-  width: 70%;
 }
 
 .flex-item-2 {
   order: 2; /* second in line */
-  width: 30%;
 }
 
 .flex-item-3 {
   order: 3; /* third in line */
-  width: 40%;
 }
 
 .flex-item-4 {
   order: 3; /* third in line */
-  width: 60%;
 }
 
 /*
@@ -463,13 +458,23 @@ On the mobile phones, the basic styles for the list of restaurants will be:
 }
 
 .listing-name {
+  width: 70%;
   text-align: left;
   font-weight: 500;
   color: #366;
 }
 
 .listing-cuisine {
+  width: 30%;
   font-weight: 400;
+}
+
+.listing-img {
+  width: 40%;
+}
+
+.more-info {
+  width: 60%;
 }
 
 .listing-area {
