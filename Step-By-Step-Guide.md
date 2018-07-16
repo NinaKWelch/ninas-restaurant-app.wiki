@@ -653,6 +653,63 @@ This is all for the **home page** on mobile.
 
 ***
 
+
+## Restaurant Reviews Page
+
+### Reviews
+
+Let's make the reviews section HTML more semantic. This is how it should look:
+
+
+```
+<article id="reviews-container" class="reviews flex-item">
+         <ul id="reviews-list" class="flex-container">
+                 <li class="reviews-listings flex-item">
+                         <section class="flex-container">
+                                 <h4 class="reviews-name flex-item">Name</h4>
+                                 <time class="reviews-date flex-item">Date</time>
+                                 <p class="reviews-rating flex-item">Rating</p>
+                                 <p class="reviews-text flex-item">Text</p>
+                         </section>
+                 </li>
+         </ul>
+</article>
+```
+
+To make this render dynamically, we need to change the code in `restaurant_info.js`
+
+```
+createReviewHTML = (review) => {
+  const li = document.createElement('li');
+  li.className = 'reviews-listings flex-item';
+
+  const section = document.createElement('section');
+  section.className = 'flex-container';
+  li.append(section);
+
+  const name = document.createElement('h4');
+  name.className = 'reviews-name flex-item';
+  name.innerHTML = review.name;
+  section.appendChild(name);
+
+  const date = document.createElement('time');
+  date.className = 'reviews-date flex-item';
+  date.innerHTML = review.date;
+  section.appendChild(date);
+
+  const rating = document.createElement('p');
+  rating.className = 'reviews-rating flex-item';
+  rating.innerHTML = `Rating: ${review.rating}`;
+  section.appendChild(rating);
+
+  const comments = document.createElement('p');
+  comments.className = 'reviews-text flex-item';
+  comments.innerHTML = review.comments;
+  section.appendChild(comments);
+
+  return li;
+}
+```
 ## Links
 
 - [Google Maps API Tutorial](https://developers.google.com/maps/documentation/javascript/tutorial)
