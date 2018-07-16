@@ -75,6 +75,20 @@ I have chosen [Roboto](https://fonts.google.com/specimen/Roboto) and [Open Sans]
 @import url('https://fonts.googleapis.com/css?family=Open+Sans');
 ```
 
+### Font Awesome Icones
+
+I'll be using some [Font Awesome](https://fontawesome.com/) icons for the app. To do so, we need a link to them in the head of the document.
+
+```
+<head>
+    ...
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.1.0/css/all.css" integrity="sha384-lKuwvrZot6UHsBSfcMvOkWwlCMgc0TaWr+30HWe3a4ltaBwTZhyTEggF5tJv8tbt" crossorigin="anonymous">
+
+    ...
+</head>
+```
+
 ### Global styles
 
 To start with, I will add some global resets as well as [box-sizing](https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing) to the box model. 
@@ -94,7 +108,7 @@ To see the map, we need to add a height.
 }
 
 body {
-  background-color: #f2f3f4;
+  background-color: #ebebeb;
   font-family: 'Open Sans', sans-serif; /* Google fonts Open Sans, 300, 400, 600, 700 */
   font-size: 16px;
   color: #666;
@@ -115,7 +129,7 @@ select {
 }
 
 #map {
-  height: 300px; /* needs to have height to be seen */
+  height: 300px; /* needs to have a height to be seen */
 }
 ```
 
@@ -145,7 +159,7 @@ Starting with the `index.html` page, let's add some flex classes. I have also ad
 <!-- Beginning header -->
 <header>
     <!-- Beginning nav -->
-    <nav>
+    <nav class="flex-container">
         <h1><a href="/">Restaurant Reviews</a></h1>
     </nav>
     <!-- End nav -->
@@ -159,7 +173,7 @@ Starting with the `index.html` page, let's add some flex classes. I have also ad
 
         <!-- Beginning search filters -->
         <aside class="flex-item">
-            <h2>Filter Results:</h2>
+            <h2>Restaurant Filter</h2>
 
             <div class="filter-options flex-container">
                 <!-- Beginning location filter -->
@@ -205,7 +219,7 @@ Then the same for `restaurant.html`.
 <!-- Beginning header -->
 <header>
     <!-- Beginning nav -->
-    <nav>
+    <nav class="flex-container">
         <h1><a href="/">Restaurant Reviews</a></h1>
     </nav>
     <!-- End nav -->
@@ -287,6 +301,8 @@ The list of restaurants in `index.html` is rendered dynamically via javaScript a
 
 For a responsive site, we want to make the code more flexible and semantic. The the whole `li` tag becomes a link, and there are 3 new `flex-item` classes, so we can change the order in which the items display.
 
+I've also changed some of the html to better reflect restaurant reviews site.
+
 ```
 <!-- Beginning restaurant list -->
 <article class="restaurant-selection">
@@ -298,7 +314,8 @@ For a responsive site, we want to make the code more flexible and semantic. The 
                                 <h4 class="listing-cuisine flex-item-2">Cuisine</h4>
                                 <div class="flex-item-4">
                                         <h5 class="listing-area">Neigborhood</5>
-                                        <p class="listing-address">Address</p>
+                                        <p class="listing-rating">Star raiting</p>
+                                        <p class="listing-listing-reviews">Number of reviews</p>
                                         <button class="listing-info">View Details</button>
                                 </div>
                         </a>                    
@@ -307,6 +324,35 @@ For a responsive site, we want to make the code more flexible and semantic. The 
 </article>
 <!-- End restaurant list -->
 ```
+
+### Calculating star rating
+
+Star rating will reflect the average rating for each restaurant. First, we need a function to calculate the average value. There is a [formula](https://codeburst.io/javascript-arrays-finding-the-minimum-maximum-sum-average-values-f02f1b0ce332) to do this.
+
+```
+var ratings = [];
+var sum = 0;
+var averageRating = 0;
+
+function calcAvarageRating() {
+
+        for (var i = 0; i < restaurants.length; i++) {
+               var reviews = restaurants[i].reviews;
+        
+               for (var j = 0; j < reviews.length; j++) {
+                       var rating = reviews[j].rating;
+                       ratings.push(rating);
+               };
+        sum = ratings.reduce(add, 0);
+        averageRating = sum / reviews.length;        
+        }
+}
+
+TBC
+
+```
+
+### creating restaurant HTML
 
 Based on this layout, we have to make the changes in the `createRestaurantHTML` function in `main.js`.
 
@@ -344,10 +390,15 @@ createRestaurantHTML = (restaurant) => {
   neighborhood.innerHTML = restaurant.neighborhood;
   more.append(neighborhood);
 
-  const address = document.createElement('p');
-  address.className = 'listing-address';
-  address.innerHTML = restaurant.address;
-  more.append(address);
+  const ratingAvarage = document.createElement('p');
+  ratingAvarage.className = 'listing-rating';
+  ratingAvarage.innerHTML = '<i class="fas fa-star"></i> ' + ' <i class="fas fa-star"></i> ' + ' <i class="fas fa-star"></i> ' + ' <i class="fas fa-star-half-alt"></i> ' + ' <i class="far fa-star"></i>';
+  more.append(ratingAvarage);
+
+  const reviewLength = document.createElement('p');
+  reviewLength.className = 'listing-reviews';
+  reviewLength.innerHTML = 'Reviews: ' + restaurant.reviews.length;
+  more.append(reviewLength);
 
   const info = document.createElement('button');
   info.className = 'listing-info';
@@ -388,37 +439,33 @@ On the mobile phones, the basic styles for the list of restaurants will be:
 */
 
 .restaurant-selection {
-  margin: 1.5em 0.5em 0.5em;
+  margin: 1.5em 0.4em 0.4em;
 }
 
 .restaurant-listing a {
   margin-bottom: 1em;
+  border: 1px solid #dcdcdc;
   background-color: #fdfdfd;
   color: #666;
-
 }
+
 .restaurant-listing a:hover {
-     -webkit-box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
-  box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
-}
-
-.listing-img {
-  border-left: 3px solid #f96;
+  -webkit-box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
+          box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
 }
 
 .listing-name,
 .listing-cuisine {
-  border-top: 2px solid #f96;
-  padding: 0.4em 0 0.4em 0.4em;
+  background-color: #f2f2f2;
+  padding: 0.4em 0 0.5em 0.4em;
   font-size: 0.9em;
   font-weight: 400;
 }
 
 .listing-name {
-  background-color: #f96;
-  border-bottom-right-radius: 15px;
   text-align: left;
-  color: #fdfdfd;
+  font-weight: 500;
+  color: #366;
 }
 
 .listing-cuisine {
@@ -431,14 +478,22 @@ On the mobile phones, the basic styles for the list of restaurants will be:
   line-height: 3em;
 }
 
-.listing-address {
+.listing-rating,
+.listing-reviews {
+  padding: 0 0 0.75em;
+}
+
+.listing-rating {
+  color: #f96;
+}
+
+.listing-reviews {
+  color: #999;
   font-size: 0.85em;
-  line-height: 1.5em;
-  padding: 0 1em;
 }
 
 .listing-info {
-    display: none; /* Don't show the info button on small screens */
+  display: none; /* Don't show the info button on small screens */
 }
 ```
 
@@ -448,11 +503,16 @@ On `index.html`, the `<header>` tag includes the app name, map and the filter se
 
 ### Main Nav
 
+Next, let's add the icons and make some other changes in tags and classes to make the filter responsive.
+
 Here is the `nav` element with some classes added for styling (including a new `flex-container-center` class).
 
 ```
 <nav class="main-nav flex-container-center">
-        <h1 class="brand"><a href="/"><span>Restaurant</span> Reviews</a></h1>
+        <h1 class="brand"><a href="/">
+                <i class="fas fa-utensils"></i>
+                <span>Restaurant</span> Reviews</a>
+        </h1>
 </nav>
 ``` 
 
@@ -475,27 +535,34 @@ And the styles:
 
 /* Navigantion */
 .main-nav {
+  height: 53px;
   background-color: #699;
-  height: 60px;
-  border-bottom: 3px solid   #ffc;
+  border-bottom: 4px solid  #fdfdfd;
 }
 
 .brand {
   /* Google fonts Roboto, 100, 300, 400, 500 */
   font-family: 'Roboto', sans-serif;
-  font-size: 1.5em;
+  font-size: 1.1em;
 }
 
 .brand a,
 .brand a:hover {
-  color: #fdfdfd;
   font-weight: 500;
+  color: #fdfdfd;
 }
 
-.brand a span,
-.brand a span:hover {
-  color: #ffc;
+.brand a span {
   font-weight: 300;
+  margin-left: 7px;
+}
+
+/* Font awesome icon */
+.fa-utensils {
+  background-color: #fdfdfd;
+  padding: 0.3em 0.4em;
+  border-radius: 50%;
+  color: #699;
 }
 ```
 
@@ -503,58 +570,36 @@ And the styles:
 
 ### Filters
 
-I'll be using some [Font Awesome](https://fontawesome.com/) icons for the filters. To do so, we need a link to them in the head of the document.
-
-```
-  <head>
-    ...
-        <!-- Font Awesome -->
-        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.1.0/css/all.css" integrity="sha384-lKuwvrZot6UHsBSfcMvOkWwlCMgc0TaWr+30HWe3a4ltaBwTZhyTEggF5tJv8tbt" crossorigin="anonymous">
-
-    ...
-</head>
-```
-
-Next, let's add the icons and make some other changes in tags and classes to make the filter responsive.
+Next, let's add couple of classes for the filter section.
 
 ```
 <aside class="filter-options flex-item">
         <h2 class="filter-title">Restaurant Filter</h2>
 
-        <div class="flex-container-center">
+                <div class="flex-container-center">
                 <!-- Beginning location filter -->
-                <div class="flex-item">
-                        <i class="fas fa-map-marker-alt"></i>
-
-                        <select id="neighborhoods-select" class="filter-area" name="neighborhoods" onchange="updateRestaurants()">
-                                <option value="all">All Neighborhoods</option>
-                        </select>
-                </div>
+                <select id="neighborhoods-select" class="filter-area flex-item" name="neighborhoods" onchange="updateRestaurants()">
+                         <option value="all">All Neighborhoods</option>
+                </select>
                 <!-- End location filter -->
 
                 <!-- Beginning cuisine filter -->
-                <div class="flex-item">
-                        <i class="fas fa-utensils"></i>
-
-                        <select id="cuisines-select" class="filter-cuisine" name="cuisines" onchange="updateRestaurants()">
-                                <option value="all">All Cuisines</option>
-                        </select>
-                </div>
+                <select id="cuisines-select" class="filter-cuisine flex-item" name="cuisines" onchange="updateRestaurants()">
+                        <option value="all">All Cuisines</option>
+                </select>
                 <!-- End cuisine filter -->
         </div><!-- /.flex-container-center -->
 </aside>
 ```
 
-For he styles, I start with the mobile layout.
+And the mobile layout styles:
 
 ```
-/* Filters */
-
 .filter-options {
-  background-color:  #ffc;
-  padding: 1em 1.3em;
-     -webkit-box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
-  box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
+  background-color: #fdfdfd;
+  padding: 1.5em 3em;
+  -webkit-box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
+          box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
 }
 
 .filter-title {
@@ -563,24 +608,15 @@ For he styles, I start with the mobile layout.
 
 .filter-area,
 .filter-cuisine {
-  width: 80%;
-  padding: 0.6em;
+  background-color:  #f2f2f2;
+  border: 1px solid #dcdcdc;
+  padding: 0.3em;
   text-align: left;
 }
 
 .filter-area {
-  margin-bottom: 0.5em;
+  margin-bottom: 1em;
 }
-
-/* Font awesome icons */
-.fas {
-  background-color: #699;
-  padding: 0.3em 0.4em;
-  border-radius: 50%;
-  font-size: 1.5em;
-  color: #fdfdfd;
-}
-
 ```
 
 ## Footer
