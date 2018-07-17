@@ -234,41 +234,37 @@ Then the same for `restaurant.html`.
 
 <!-- Beginning main -->
 <main id="maincontent" class="flex-container">
-    <!-- Beginning restaurant -->
-        <div class="flex-item">
-            <div class="flex-container">
-                <!-- Beginning restaurant location -->
-                <section id="map-container" class="flex-item">
-                    <div id="map"></div>
-                </section>
-                <!-- End restaurant location -->
+        <!-- Beginning restaurant image -->
+        <img id="restaurant-img" class="flex-item">
+        <!-- End restaurant image -->
 
-                <!-- Beginning restaurant info -->
-                <section id="restaurant-container" class="flex-item">
-                    <div class="flex-container">
+        <!-- Beginning reviews -->
+        <section id="reviews-container" class="flex-item">
+                <ul id="reviews-list" class="flex-container"></ul>
+        </section>
+        <!-- End reviews -->
+
+        <!-- Beginning restaurant info -->
+        <section id="restaurant-container" class="flex-item">
+                <div class="flex-container">
                         <h3 id="restaurant-name" class="flex-item"></h2>
-                        <img id="restaurant-img" class="flex-item">
+                        
                         <h4 id="restaurant-cuisine" class="flex-item"></h4>
                         <p id="restaurant-address" class="flex-item"></p>
-                    <div class="flex-item">
-                        <h4>Opening times:</h4>
+                        <div class="flex-item">
+                                <h4>Opening times:</h4>
 
-                        <table id="restaurant-hours" class="flex-container"></table>
-                    </div><!-- /.flex-item-->
+                                <table id="restaurant-hours" class="flex-container"></table>
+                        </div><!-- /.flex-item-->
                 </div><!-- /.flex-container-->
-            </section>
-            <!-- End restaurant info -->
+         </section>
+         <!-- End restaurant info -->
 
-            </div><!-- /.flex-container-->
-        </div><!-- /.flex-item-->
-    <!-- End restaurant -->
-
-    <!-- Beginning reviews -->
-    <section id="reviews-container" class="flex-item">
-        <ul id="reviews-list" class="flex-container"></ul>
-    </section>
-    <!-- End reviews -->
-        
+        <!-- Beginning restaurant location -->
+        <section id="map-container" class="flex-item">
+                <div id="map"></div>
+        </section>
+        <!-- End restaurant location -->       
 </main>
 <!-- End main -->
 
@@ -719,6 +715,7 @@ createReviewHTML = (review) => {
   return li;
 }
 ```
+
 ### Restaurant Info
 
 I've moved the restaurant info section and the map to the bottom of the page as this is a reviews site, so the reviews should be first. 
@@ -757,8 +754,9 @@ And then some styles:
   padding: 1em 1.5em;
 }
 
-.name {
-  line-height: 2em;
+.name,
+.opening-times {
+  padding: 0.85em 0;
 }
 
 .cuisine {
@@ -788,12 +786,76 @@ And then some styles:
 }
 
 .opening-times td:first-of-type {
-  width: 85px;
+  width: 110px;
+  padding-left: 30px;
 }
 ```
 
-***
+### Breadcrumbs
 
+Let's add a class to breadcrumbs: 
+
+```
+<ul id="breadcrumb" class="breadcrumbs flex-container">
+        <li><a href="/">Home</a></li>
+</ul>
+```
+
+And then the styling: 
+
+```
+.breadcrumbs {
+  padding: 0.4em 1em 0.5em;
+  color: #999;
+  border-bottom: 1px solid #dcdcdc;
+}
+
+
+.breadcrumbs li+li:before {
+    padding: 5px;
+    content: "/\00a0";
+}
+```
+
+### Ratings 
+
+It would be great to see the average ration, so let's add that under the image.
+
+```
+         <aside class="ratings-overview flex-item">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star-half-alt"></i>
+                  <i class="far fa-star"></i>
+                  <span class="total-reviews"> ( 3 )</span>
+         </aside>
+```
+
+And some styling:
+
+```
+.ratings-overview {
+  background-color: #fdfdfd;
+  padding: 1em 0;
+  color: #f96;
+  -webkit-box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
+        box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
+}
+
+.total-reviews {
+  color: #999;
+}
+
+```
+
+Here we have it, the restaurant page is ready for mobile!
+
+***
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,h_300/v1531822280/restaurant_reviews_7_wmxewv.png)
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,h_300/v1531822280/restaurant_reviews_8_av6fmm.png)
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,h_300/v1531822280/restaurant_reviews_9_ws4vvi.png)
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,h_300/v1531822280/restaurant_reviews_10_wpyvf3.png)
 ***
 
 ## Links
