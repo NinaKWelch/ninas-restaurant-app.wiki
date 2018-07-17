@@ -310,6 +310,7 @@ I've also changed some of the html to better reflect restaurant reviews site.
                                 <h4 class="listing-cuisine flex-item-2">Cuisine</h4>
                                 <div class="flex-item-4">
                                         <h5 class="listing-area">Neigborhood</5>
+                                        <p class="listing-address">Address</5>
                                         <p class="listing-rating">Star raiting</p>
                                         <p class="listing-listing-reviews">Number of reviews</p>
                                         <button class="listing-info">View Details</button>
@@ -353,6 +354,7 @@ TBC
 Based on this layout, we have to make the changes in the `createRestaurantHTML` function in `main.js`.
 
 ```
+createRestaurantHTML = (restaurant) => {
   const li = document.createElement('li');
   li.className = 'restaurant-listing flex-item'; // add a flex-item class to list item
 
@@ -384,6 +386,11 @@ Based on this layout, we have to make the changes in the `createRestaurantHTML` 
   neighborhood.className = 'listing-area';
   neighborhood.innerHTML = restaurant.neighborhood;
   more.append(neighborhood);
+
+  const address = document.createElement('p');
+  address.className = 'listing-address';
+  address.innerHTML = restaurant.address;
+  more.append(address); // append to flex-item2
 
   const ratingAvarage = document.createElement('p');
   ratingAvarage.className = 'listing-rating';
@@ -429,8 +436,7 @@ On the mobile phones, the basic styles for the list of restaurants will be:
 * Restaurant listings
 */
 
-.restaurant-selection {
-  margin: 1.5em 0.4em 0.4em;
+ margin: 1.5em 0.4em 0.4em;
 }
 
 .restaurant-listing a {
@@ -478,9 +484,14 @@ On the mobile phones, the basic styles for the list of restaurants will be:
   line-height: 3em;
 }
 
+.listing-address {
+  display: none; /* Don't show the address on small screens */
+}
+
 .listing-rating,
 .listing-reviews {
-  padding: 0 0 0.75em;
+  padding-bottom: 0.75em;
+  font-size: 0.75em;
 }
 
 .listing-rating {
