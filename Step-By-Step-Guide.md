@@ -720,19 +720,19 @@ createReviewHTML = (review) => {
 
 I've moved the restaurant info section and the map to the bottom of the page as this is a reviews site, so the reviews should be first. 
 
-Let's add some classes:
+Let's add some classes. I'm also removing the `table` tag and replacing it with `div` so I can use flexbox for teh layout. 
 
 ```
 <!-- Beginning restaurant info -->
-        <section id="restaurant-container" class="restaurant-info flex-item">
-                <div class="flex-container">
-                        <h3 id="restaurant-name" class="name flex-item"></h3>
-                        <h4 id="restaurant-cuisine" class="cuisine flex-item"></h4>
-                        <address id="restaurant-address" class="address flex-item"></address>
-                        <div class="opening-times flex-item">
+<section id="restaurant-container" class="restaurant-info flex-item">
+        <div class="flex-container">
+                <h3 id="restaurant-name" class="name flex-item"></h3>
+                <h4 id="restaurant-cuisine" class="cuisine flex-item"></h4>
+                <address id="restaurant-address" class="address flex-item"></address>
+                <div class="opening-times flex-item">
                                 <h4>Opening times:</h4>
 
-                        <table id="restaurant-hours" class="flex-container"></table>
+                        <div id="restaurant-hours"></div>
                 </div><!-- /.flex-item-->
         </div><!-- /.flex-container-->
 </section>
@@ -745,7 +745,30 @@ Let's add some classes:
 <!-- End restaurant location -->
 ```
 
-And then some styles:
+For the opening times, we also need to make some changes to `restaurant_info.js`
+
+```
+fillRestaurantHoursHTML = (operatingHours = self.restaurant.operating_hours) => {
+  const hours = document.getElementById('restaurant-hours');
+  for (let key in operatingHours) {
+    const row = document.createElement('div');
+    row.className = 'flex-container';
+
+    const day = document.createElement('div');
+    day.innerHTML = key;
+    day.className = 'weekdays flex-item-1';
+    row.appendChild(day);
+
+    const time = document.createElement('div');
+    time.innerHTML = operatingHours[key];
+    time.className = 'opening-hours flex-item-2';
+    row.appendChild(time);
+
+    hours.appendChild(row);
+  }
+}
+```
+Lastly, let's add the styles:
 
 ```
 .restaurant-info {
@@ -772,22 +795,24 @@ And then some styles:
 }
 
 .opening-times {
+  margin-left: 10%;
   color: #999;
   font-size: 0.8em;
 }
 
 .opening-times h4,
-.opening-times td {
+.weekdays,
+.opening-hours {
   text-align: left;
+  padding: 0.5em 0;
 }
 
-.opening-times h4 {
-  line-height: 3em;
+.weekdays {
+  width: 35%;
 }
 
-.opening-times td:first-of-type {
-  width: 110px;
-  padding-left: 30px;
+.opening-hours {
+  width: 55%;
 }
 ```
 
