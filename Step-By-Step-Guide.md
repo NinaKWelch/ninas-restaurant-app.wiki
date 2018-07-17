@@ -450,7 +450,6 @@ On the mobile phones, the basic styles for the list of restaurants will be:
   background-color: #f2f2f2;
   padding: 0.4em 0 0.5em 0.4em;
   font-size: 0.9em;
-  font-weight: 400;
 }
 
 .listing-name {
