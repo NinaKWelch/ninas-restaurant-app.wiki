@@ -514,6 +514,7 @@ function calcAvarageRating() {
         averageRating = sum / reviews.length;        
         }
 }
+```
 
 TBC
 
