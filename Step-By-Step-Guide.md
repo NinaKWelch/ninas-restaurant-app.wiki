@@ -991,7 +991,7 @@ Here we have it, the restaurant page is ready to roll!
 
 The layout needs to adjust to different screen sizes.
 
-## Extra small mobile screens
+### Extra small mobile screens
 
 I have made one small `font-size` adjustment to screens whose width is smaller than 310px.
 
@@ -1075,7 +1075,7 @@ Mobile screen and tablet widths larger than 440px have a larger font size, bigge
 }
 ```
 
-## Medium tablets
+### Medium tablets
 
 Tablet widths larger than 500px have some small style adjustments.
 
