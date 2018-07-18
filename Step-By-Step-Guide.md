@@ -1,6 +1,6 @@
 ## Project Set-up
 
-1. Download or Clone [Google Maps branch of the project files](https://github.com/udacity/mws-restaurant-stage-1/tree/google-maps)
+1. Download or Clone Google Maps branch of the [project files](https://github.com/udacity/mws-restaurant-stage-1/tree/google-maps)
 
 2. Add document type declaration and the necessary head tags for `index.html` and `restaurant.html`
 
@@ -12,14 +12,8 @@
 <html lang="en">
 
 <head>
-  <!-- Character encoding
-       https://en.wikipedia.org/wiki/UTF-8 -->
   <meta charset="utf-8">
-
   <title>Restaurant Reviews</title>
-
-  <!-- Control layout on mobile browsers
-       https://developer.mozilla.org/en-US/docs/Mozilla/Mobile/Viewport_meta_tag -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- Fix issues with default styles on different browsers -->
@@ -41,8 +35,7 @@
 6. Get a [Google Maps API key](https://developers.google.com/maps/documentation/javascript/get-api-key) and insert it into the [script tag for Google Maps](https://developers.google.com/maps/documentation/javascript/tutorial)
 
 ```
-<!-- Link to the Google Maps API
-     https://developers.google.com/maps/documentation/javascript/tutorial -->
+<!-- Google Maps API -->
 <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&libraries=places&callback=initMap" async defer></script>
 ```
 
@@ -53,6 +46,7 @@ $ python3 -m http.server 8000
 ```
 
 8. Visit the site in your browser at `http://localhost:8000`
+
 ***
 
 ![](http://res.cloudinary.com/ninaw/image/upload/c_scale,h_450/v1531326468/restaurant_reviews_1_b1thsl.png)
@@ -65,7 +59,7 @@ $ python3 -m http.server 8000
 
 ### Normalize.css
 
-[Normalize.css](https://necolas.github.io/normalize.css/) makes browsers render all elements more consistently and in line with modern standards. Link to the `normalize.css` file has ben added to the head of the document.
+[Normalize.css](https://necolas.github.io/normalize.css/) makes browsers render all elements more consistently and in line with modern standards.
 
 ### Google Fonts
 
@@ -77,7 +71,7 @@ I have chosen [Roboto](https://fonts.google.com/specimen/Roboto) and [Open Sans]
 
 ### Font Awesome Icones
 
-I'll be using some [Font Awesome](https://fontawesome.com/) icons for the app. To do so, we need a link to them in the head of the document.
+I'll be using some [Font Awesome](https://fontawesome.com/) icons for the app. To use the font icons, just add this link to the head of the document:
 
 ```
 <head>
@@ -91,12 +85,11 @@ I'll be using some [Font Awesome](https://fontawesome.com/) icons for the app. T
 
 ### Global styles
 
-To start with, I will add some global resets as well as [box-sizing](https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing) to the box model. 
+I have added some global resets as well as [box-sizing](https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing) to keep element width from expanding, when borders and padding are added. 
 
-To see the map, we need to add a height.
+To see the map on top, it needs a height property.
 
 ```
-/* Global Styles */
 * {
   margin: 0;
   padding: 0;
@@ -116,12 +109,21 @@ body {
 
 img {
   width: 100%;
+  height: 100%; /* For Chrome */
 }
 
 h1,
 h2,
 h3 {
   text-transform: uppercase;
+}
+
+a {
+  color: #9cc;
+}
+
+a: hover {
+  color: #366;
 }
 
 select {
@@ -138,8 +140,6 @@ select {
 I'll be using [Flexbox](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Basic_Concepts_of_Flexbox) to make the layout [responsive](https://developer.mozilla.org/de/docs/Web_Development/Mobile/Responsive_design). 
 
 ```
-/* Flexbox styles
-        https://css-tricks.com/snippets/css/a-guide-to-flexbox */
 .flex-container {
 	display: flex; /* inline-flex container for all its direct children */
 	flex-flow: row wrap; /* flex-items will wrap onto multiple lines */
@@ -153,131 +153,145 @@ I'll be using [Flexbox](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Fle
 
 ### Index.html
 
-Starting with the `index.html` page, let's add some flex classes. I have also adjusted some of the elements.
+Starting with the `index.html` page, let's rearrange the layout, make tags more semantic and add some flex classes. 
 
 ```
-<!-- Beginning header -->
-<header>
-    <!-- Beginning nav -->
-    <nav class="flex-container">
-        <h1><a href="/">Restaurant Reviews</a></h1>
-    </nav>
-    <!-- End nav -->
+    <!-- Beginning header -->
+    <header>
+      <!-- Beginning nav -->
+      <nav class="flex-container">
+        <h1><a href="/">Restaurant</span> Reviews</a></h1>
+      </nav>
+      <!-- End nav -->
 
-    <div class="flex-container">
+      <div class="flex-container">
         <!-- Beginning map -->
         <section id="map-container" class="flex-item">
-            <div id="map"></div>
+          <div id="map"></div>
         </section>
         <!-- Ending map -->
 
         <!-- Beginning search filters -->
         <aside class="flex-item">
-            <h2>Restaurant Filter</h2>
+          <h2>Restaurant Filter</h2>
 
-            <div class="filter-options flex-container">
-                <!-- Beginning location filter -->
-                <select id="neighborhoods-select" class="flex-item" name="neighborhoods" onchange="updateRestaurants()">
-                    <option value="all">All Neighborhoods</option>
-                </select>
-                <!-- End location filter -->
+          <div class="flex-container">
+           <!-- Beginning location filter -->
+              <select id="neighborhoods-select" class="flex-item" name="neighborhoods" onchange="updateRestaurants()">
+                <option value="all">All Neighborhoods</option>
+              </select>
+            <!-- End location filter -->
 
-                <!-- Beginning cuisine filter -->
-                <select id="cuisines-select" class="flex-item" name="cuisines" onchange="updateRestaurants()">
-                    <option value="all">All Cuisines</option>
-                </select>
-                <!-- End cuisine filter -->
-            </div><!-- /.flex-container -->
+            <!-- Beginning cuisine filter -->
+              <select id="cuisines-select" class="flex-item" name="cuisines" onchange="updateRestaurants()">
+                <option value="all">All Cuisines</option>
+              </select>
+            <!-- End cuisine filter -->
+          </div><!-- /.flex-container -->
         </aside>
         <!-- End search filters -->
-    </div>
-</header><!-- /.flex-container -->
-<!-- End header -->
+      </div><!-- /.flex-container -->
+    </header>
+    <!-- End header -->
 
-<!-- Beginning main -->
-<main id="maincontent">
-    <!-- Beginning restaurant list -->
-    <article>
+    <!-- Beginning main -->
+    <main id="maincontent">
+      <!-- Beginning restaurant list -->
+      <article>
         <ul id="restaurants-list" class="flex-container"></ul>
-    </article>
-    <!-- End restaurant list -->
-</main>
-<!-- End main -->
+      </article>
+      <!-- End restaurant list -->
+    </main>
+    <!-- End main -->
 
-<!-- Beginning footer -->
-<footer id="footer">
-    <p>Copyright (c) 2017 <a href="/"><strong>Restaurant Reviews</strong></a><br> All Rights Reserved.</p>
-</footer>
-<!-- End footer -->
+    <!-- Beginning footer -->
+    <footer id="footer">
+      <p>Copyright (c) 2017 <a href="/"><strong>Restaurant Reviews</strong></a><br> All Rights Reserved.</p>
+    </footer>
+    <!-- End footer -->
 ```
 
 ### Restaurant.html
 
-Then the same for `restaurant.html`.
+Then the same for `restaurant.html`. 
+
+I have also added couple of new tags:
+
+* A new `aside` tag for reviews, that shows the average rating
+* Second `img` tag for the `restaurant-container` section, that will show on large screen layout (where the first image will be hidden)
+* `<br>` tag for the `footer` text
 
 ```
-<!-- Beginning header -->
-<header>
-    <!-- Beginning nav -->
-    <nav class="flex-container">
+    <!-- Beginning header -->
+    <header>
+      <!-- Beginning nav -->
+      <nav class="flex-container">
         <h1><a href="/">Restaurant Reviews</a></h1>
-    </nav>
-    <!-- End nav -->
+      </nav>
+      <!-- End nav -->
 
-    <!-- Beginning breadcrumb -->
-    <ul id="breadcrumb" class="flex-container">
-        <li><a href="/">Home</a></li>
-    </ul>
-    <!-- End breadcrumb -->
-</header>
-<!-- End header -->
+      <!-- Beginning breadcrumb -->
+      <ul id="breadcrumb" class="flex-container">
+          <li><a href="/">Home</a></li>
+      </ul>
+      <!-- End breadcrumb -->
 
-<!-- Beginning main -->
-<main id="maincontent" class="flex-container">
-        <!-- Beginning restaurant image -->
-        <img id="restaurant-img" class="flex-item">
-        <!-- End restaurant image -->
+      <!-- Beginning restaurant image -->
+      <img id="restaurant-img" class="flex-item">
+      <!-- End restaurant image -->
 
-        <!-- Beginning reviews -->
-        <section id="reviews-container" class="flex-item">
-                <ul id="reviews-list" class="flex-container"></ul>
-        </section>
-        <!-- End reviews -->
+      <!-- Beginning restaurant overview -->
+      <aside class="flex-item">
+         <!-- TODO: Show average rating -->
+      </aside>
+     <!-- End restaurant overview -->
+    </header>
+    <!-- End header -->
 
-        <!-- Beginning restaurant info -->
-        <section id="restaurant-container" class="flex-item">
-                <div class="flex-container">
-                        <h3 id="restaurant-name" class="flex-item"></h2>
-                        
-                        <h4 id="restaurant-cuisine" class="flex-item"></h4>
-                        <p id="restaurant-address" class="flex-item"></p>
-                        <div class="flex-item">
-                                <h4>Opening times:</h4>
+    <!-- Beginning main -->
+    <main id="maincontent" class="flex-container">
+      <!-- Beginning reviews -->
+      <article id="reviews-container" class="flex-item">
+        <ul id="reviews-list" class="flex-container"></ul>
+      </article>
+      <!-- End reviews -->
 
-                                <table id="restaurant-hours" class="flex-container"></table>
-                        </div><!-- /.flex-item-->
-                </div><!-- /.flex-container-->
-         </section>
-         <!-- End restaurant info -->
+      <!-- Beginning restaurant info -->
+      <section id="restaurant-container" class="flex-item">
+          <div class="flex-container">
+            <img id="restaurant-img-2" class="flex-item">
+            <h3 id="restaurant-name" class="flex-item"></h3>
+            <h4 id="restaurant-cuisine" class="flex-item"></h4>
+            <address id="restaurant-address" class="flex-item"></address>
+            <div class="flex-item">
+                <h4>Opening times</h4>
 
-        <!-- Beginning restaurant location -->
-        <section id="map-container" class="flex-item">
-                <div id="map"></div>
-        </section>
-        <!-- End restaurant location -->       
-</main>
-<!-- End main -->
+                <div id="restaurant-hours"></div>
+            </div><!-- /.flex-item-->
+          </div><!-- /.flex-container-->
 
-<!-- Beginning footer -->
-<footer id="footer">
-    <p>Copyright (c) 2017 <a href="/"><strong>Restaurant Reviews</strong></a> All Rights Reserved.</p>
-</footer>
-<!-- End footer -->
+          <!-- Beginning restaurant location -->
+          <aside id="map-container" class="flex-item">
+             <div id="map"></div>
+          </aside>
+          <!-- End restaurant location -->
+      </section>
+      <!-- End restaurant info -->
+
+
+    </main>
+    <!-- End main -->
+
+    <!-- Beginning footer -->
+    <footer id="footer">
+      <p>Copyright (c) 2017 <a href="/"><strong>Restaurant Reviews<br></strong></a> All Rights Reserved.</p>
+    </footer>
+    <!-- End footer -->
 ```
 
 ## List of Restaurants
 
-The list of restaurants in `index.html` is rendered dynamically via javaScript and it looks like this:
+The list of restaurants in `index.html` is rendered dynamically via javaScript and for the first restaurant it looks like this:
 
 ```
 <!-- Beginning restaurant list -->
@@ -295,9 +309,11 @@ The list of restaurants in `index.html` is rendered dynamically via javaScript a
 <!-- End restaurant list -->
 ```
 
-For a responsive site, we want to make the code more flexible and semantic. The the whole `li` tag becomes a link, and there are 3 new `flex-item` classes, so we can change the order in which the items display.
+For a responsive site, we want to make the code more flexible and semantic. To mimic a mobile app, the the whole `li` tag is now a link, and there are 4 new `flex-item` classes, so we can change the order in which the items display on different screen sizes. I have also added other classes that will be used for styling.
 
-I've also changed some of the html to better reflect restaurant reviews site.
+I've also changed some of the `html` to better reflect restaurant reviews site.
+
+This is how the `html` will look after the changes:
 
 ```
 <!-- Beginning restaurant list -->
@@ -322,36 +338,7 @@ I've also changed some of the html to better reflect restaurant reviews site.
 <!-- End restaurant list -->
 ```
 
-### Calculating star rating
-
-Star rating will reflect the average rating for each restaurant. First, we need a function to calculate the average value. There is a [formula](https://codeburst.io/javascript-arrays-finding-the-minimum-maximum-sum-average-values-f02f1b0ce332) to do this.
-
-```
-var ratings = [];
-var sum = 0;
-var averageRating = 0;
-
-function calcAvarageRating() {
-
-        for (var i = 0; i < restaurants.length; i++) {
-               var reviews = restaurants[i].reviews;
-        
-               for (var j = 0; j < reviews.length; j++) {
-                       var rating = reviews[j].rating;
-                       ratings.push(rating);
-               };
-        sum = ratings.reduce(add, 0);
-        averageRating = sum / reviews.length;        
-        }
-}
-
-TBC
-
-```
-
-### creating restaurant HTML
-
-Based on this layout, we have to make the changes in the `createRestaurantHTML` function in `main.js`.
+These layout changes have to be made in the `createRestaurantHTML` function in `main.js`.
 
 ```
 createRestaurantHTML = (restaurant) => {
@@ -394,7 +381,7 @@ createRestaurantHTML = (restaurant) => {
 
   const ratingAvarage = document.createElement('p');
   ratingAvarage.className = 'listing-rating';
-  ratingAvarage.innerHTML = '<i class="fas fa-star"></i> ' + ' <i class="fas fa-star"></i> ' + ' <i class="fas fa-star"></i> ' + ' <i class="fas fa-star-half-alt"></i> ' + ' <i class="far fa-star"></i>';
+  ratingAvarage.innerHTML = 'TODO: Show average rating in stars';
   more.append(ratingAvarage);
 
   const reviewLength = document.createElement('p');
@@ -411,9 +398,7 @@ createRestaurantHTML = (restaurant) => {
 }
 ```
 
-### Mobile layout
-
-On the mobile phones, the basic styles for the list of restaurants will be: 
+Next, let's add some styling for basic mobile layout.
 
 ```
 .flex-item-1 {
@@ -432,11 +417,13 @@ On the mobile phones, the basic styles for the list of restaurants will be:
   order: 3; /* third in line */
 }
 
-/*
-* Restaurant listings
+
+/**
+* Restaurant listings (homepage)
 */
 
- margin: 1.5em 0.4em 0.4em;
+.restaurant-selection {
+  margin: 1.5em 0.4em 0.4em;
 }
 
 .restaurant-listing a {
@@ -454,7 +441,7 @@ On the mobile phones, the basic styles for the list of restaurants will be:
 .listing-name,
 .listing-cuisine {
   background-color: #f2f2f2;
-  padding: 0.4em 0 0.5em 0.4em;
+  padding: 0.5em;
   font-size: 0.9em;
 }
 
@@ -467,6 +454,7 @@ On the mobile phones, the basic styles for the list of restaurants will be:
 
 .listing-cuisine {
   width: 30%;
+  text-align: right;
   font-weight: 400;
 }
 
@@ -476,31 +464,27 @@ On the mobile phones, the basic styles for the list of restaurants will be:
 
 .more-info {
   width: 60%;
+  font-size: 0.85em;
 }
 
 .listing-area {
   color: #699;
-  font-size: 0.85em;
-  line-height: 3em;
+  font-size: 1em;
+  padding-top: 0.85em;
 }
 
 .listing-address {
   display: none; /* Don't show the address on small screens */
 }
 
-.listing-rating,
-.listing-reviews {
-  padding-bottom: 0.75em;
-  font-size: 0.75em;
-}
-
 .listing-rating {
+  padding: 0.85em 0;
   color: #f96;
 }
 
 .listing-reviews {
+  padding-bottom: 0.75em;
   color: #999;
-  font-size: 0.85em;
 }
 
 .listing-info {
@@ -508,26 +492,58 @@ On the mobile phones, the basic styles for the list of restaurants will be:
 }
 ```
 
+### Calculating star rating
+
+Star rating will reflect the average rating for each restaurant. First, we need a function to calculate the average value. There is a [formula](https://codeburst.io/javascript-arrays-finding-the-minimum-maximum-sum-average-values-f02f1b0ce332) to do this.
+
+```
+var ratings = [];
+var sum = 0;
+var averageRating = 0;
+
+function calcAvarageRating() {
+
+        for (var i = 0; i < restaurants.length; i++) {
+               var reviews = restaurants[i].reviews;
+        
+               for (var j = 0; j < reviews.length; j++) {
+                       var rating = reviews[j].rating;
+                       ratings.push(rating);
+               };
+        sum = ratings.reduce(add, 0);
+        averageRating = sum / reviews.length;        
+        }
+}
+
+TBC
+
+
 ## Main Header
 
-On `index.html`, the `<header>` tag includes the app name, map and the filter section. Let's style each of them.
+On `index.html`, the `<header>` tag includes the app name, map and the filter section. In the `restaurant.html` it will include the app name restaurant image and average rating. I have just styled the `header` with some `box-shadow`.
+
+```
+header {
+     -webkit-box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
+}
+
+``` 
 
 ### Main Nav
 
-Next, let's add the icons and make some other changes in tags and classes to make the filter responsive.
-
-Here is the `nav` element with some classes added for styling (including a new `flex-container-center` class).
+For start, I will use one to the font Awesome icons (utensils) in the `h1` tag and add some classes for styling (including a new `flex-container-center` class).
 
 ```
-<nav class="main-nav flex-container-center">
+      <nav class="main-nav flex-container-center">
         <h1 class="brand"><a href="/">
-                <i class="fas fa-utensils"></i>
-                <span>Restaurant</span> Reviews</a>
+          <i class="fas fa-utensils"></i>
+          <span>Restaurant</span> Reviews</a>
         </h1>
-</nav>
+      </nav>
 ``` 
 
-And the styles:
+Now we can add the styles:
 
 ```
 .flex-container,
@@ -552,6 +568,7 @@ And the styles:
 }
 
 .brand {
+  margin-top: 10px;
   /* Google fonts Roboto, 100, 300, 400, 500 */
   font-family: 'Roboto', sans-serif;
   font-size: 1.1em;
@@ -567,50 +584,77 @@ And the styles:
   font-weight: 300;
   margin-left: 7px;
 }
-
-/* Font awesome icon */
-.fa-utensils {
-  background-color: #fdfdfd;
-  padding: 0.3em 0.4em;
-  border-radius: 50%;
-  color: #699;
-}
 ```
 
 ### Map
+
+The map in `index.html` is show at the top of the page and styled with `main-map` and `area-map` classes.
+
+```
+        <!-- Beginning map -->
+        <section id="map-container" class="main-map flex-item">
+          <div id="map" class="area-map"></div>
+        </section>
+        <!-- Ending map -->
+```
+
+The map in the `restaurant.html` is placed at the bottom of the `restaurant-container` section and styled with `restaurant-map` class.
+
+```
+          <!-- Beginning restaurant location -->
+          <aside id="map-container" class="flex-item">
+             <div id="map" class="restaurant-map"></div>
+          </aside>
+          <!-- End restaurant location -->
+```
+
+These are the basic styles:
+
+```
+/* Map (homepage) */
+#map {
+  height: 300px; /* needs to have a height to be seen */
+}
+
+.area-map,
+.restaurant-map {
+  border-left: 4px solid  #fdfdfd;
+  border-rirestaurant-mapght: 4px solid  #fdfdfd;
+}
+```
 
 ### Filters
 
 Next, let's add couple of classes for the filter section.
 
 ```
-<aside class="filter-options flex-item">
-        <h2 class="filter-title">Restaurant Filter</h2>
+        <aside class="filter-options flex-item">
+          <h2 class="filter-title">Restaurant Filter</h2>
 
-                <div class="flex-container-center">
-                <!-- Beginning location filter -->
-                <select id="neighborhoods-select" class="filter-area flex-item" name="neighborhoods" onchange="updateRestaurants()">
-                         <option value="all">All Neighborhoods</option>
-                </select>
-                <!-- End location filter -->
+          <div class="flex-container-center">
+           <!-- Beginning location filter -->
+              <select id="neighborhoods-select" class="filter-area flex-item" name="neighborhoods" onchange="updateRestaurants()">
+                <option value="all">All Neighborhoods</option>
+              </select>
+            <!-- End location filter -->
 
-                <!-- Beginning cuisine filter -->
-                <select id="cuisines-select" class="filter-cuisine flex-item" name="cuisines" onchange="updateRestaurants()">
-                        <option value="all">All Cuisines</option>
-                </select>
-                <!-- End cuisine filter -->
-        </div><!-- /.flex-container-center -->
-</aside>
+            <!-- Beginning cuisine filter -->
+              <select id="cuisines-select" class="filter-cuisine flex-item" name="cuisines" onchange="updateRestaurants()">
+                <option value="all">All Cuisines</option>
+              </select>
+            <!-- End cuisine filter -->
+          </div><!-- /.flex-container-center -->
+        </aside>
 ```
 
-And the mobile layout styles:
+And then some mobile styles.
 
 ```
+/* Filters */
 .filter-options {
   background-color: #fdfdfd;
   padding: 1.5em 3em;
-  -webkit-box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
-          box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
+
 }
 
 .filter-title {
@@ -632,17 +676,9 @@ And the mobile layout styles:
 
 ## Footer
 
-Footer has some global styles including links.
+I have just added a `<br>` tag to footer text and some basic styling.
 
 ```
-a {
-  color: #9cc;
-}
-
-a: hover {
-  color: #366;
-}
-
 footer {
   padding: 2em 0;
   background-color: #366;
