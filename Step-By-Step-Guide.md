@@ -1100,7 +1100,7 @@ Tablet widths larger than 500px have some small style adjustments.
 }
 ```
 
-In tablet widths larger than 600px there are changes in layout. The listings are displayed side by side and styled similar to small mobile screens.
+In widths larger than 600px there are changes in layout. The listings are displayed side by side and styled similar to small mobile screens.
 
 ```
 @media screen and (min-width: 600px) {
@@ -1147,7 +1147,7 @@ In tablet widths larger than 600px there are changes in layout. The listings are
 
 ### Large tablets and smaller computer screens
 
-For tablet widths larger than 680px the map and filter options are displayed side by side.
+For widths larger than 680px the map and filter options are displayed side by side.
 
 ```
 @media screen and (min-width: 680px) {
@@ -1188,7 +1188,7 @@ For tablet widths larger than 680px the map and filter options are displayed sid
 }
 ```
 
-For tablet widths larger than 780px the restaurant page layout changes to two columns.
+For widths larger than 780px the restaurant page layout changes to two columns.
 
 ```
 @media screen and (min-width: 780px) {
@@ -1235,6 +1235,18 @@ For tablet widths larger than 780px the restaurant page layout changes to two co
     border: 2px solid  #fdfdfd;
     -webkit-box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
         box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
+  }
+}
+```
+
+There is also a small adjustment for `opening-hours` on screens larger than 880px. 
+!NOTE: maybe these are better with fixed widths.
+
+```
+@media screen and (min-width: 880px) {
+  /* Restaurant info (reviews page) */
+  .opening-hours {
+    width: 50%;
   }
 }
 ```
