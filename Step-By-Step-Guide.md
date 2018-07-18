@@ -289,7 +289,179 @@ I have also added couple of new tags:
     <!-- End footer -->
 ```
 
-## List of Restaurants
+## Header
+
+On `index.html`, the `<header>` tag includes the app name, map and the filter section. In the `restaurant.html` it will include the app name restaurant image and average rating. I have just styled the `header` with some `box-shadow`.
+
+```
+header {
+     -webkit-box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
+}
+
+``` 
+
+### Main Nav
+
+For start, I will use one to the font Awesome icons (utensils) in the `h1` tag and add some classes for styling (including a new `flex-container-center` class).
+
+```
+      <nav class="main-nav flex-container-center">
+        <h1 class="brand"><a href="/">
+          <i class="fas fa-utensils"></i>
+          <span>Restaurant</span> Reviews</a>
+        </h1>
+      </nav>
+``` 
+
+Now we can add the styles:
+
+```
+.flex-container,
+.flex-container-center {
+  display: flex; /* inline-flex container for all its direct children */
+    flex-flow: row wrap; /* flex-items will wrap onto multiple lines */
+}
+
+.flex-container {
+    justify-content: flex-start; /* items are evenly distributed in the line */
+}
+
+.flex-container-center {
+    justify-content: center; /* items are centered */
+}
+
+/* Navigantion */
+.main-nav {
+  height: 53px;
+  background-color: #699;
+  border-bottom: 4px solid  #fdfdfd;
+}
+
+.brand {
+  margin-top: 10px;
+  /* Google fonts Roboto, 100, 300, 400, 500 */
+  font-family: 'Roboto', sans-serif;
+  font-size: 1.1em;
+}
+
+.brand a,
+.brand a:hover {
+  font-weight: 500;
+  color: #fdfdfd;
+}
+
+.brand a span {
+  font-weight: 300;
+  margin-left: 7px;
+}
+```
+
+### Map
+
+The map in `index.html` is show at the top of the page and styled with `main-map` and `area-map` classes.
+
+```
+        <!-- Beginning map -->
+        <section id="map-container" class="main-map flex-item">
+          <div id="map" class="area-map"></div>
+        </section>
+        <!-- Ending map -->
+```
+
+The map in the `restaurant.html` is placed at the bottom of the `restaurant-container` section and styled with `restaurant-map` class.
+
+```
+          <!-- Beginning restaurant location -->
+          <aside id="map-container" class="flex-item">
+             <div id="map" class="restaurant-map"></div>
+          </aside>
+          <!-- End restaurant location -->
+```
+
+These are the basic styles:
+
+```
+/* Map (homepage) */
+#map {
+  height: 300px; /* needs to have a height to be seen */
+}
+
+.area-map,
+.restaurant-map {
+  border-left: 4px solid  #fdfdfd;
+  border-rirestaurant-mapght: 4px solid  #fdfdfd;
+}
+```
+
+## Footer
+
+I have just added a `<br>` tag to footer text and some basic styling.
+
+```
+footer {
+  padding: 2em 0;
+  background-color: #366;
+  border-top: 1px solid  #fdfdfd;
+  font-size: 0.85em;
+  color: #fdfdfd;
+}
+```
+
+## Homepage
+
+### Filters
+
+Next, let's add couple of classes for the filter section.
+
+```
+        <aside class="filter-options flex-item">
+          <h2 class="filter-title">Restaurant Filter</h2>
+
+          <div class="flex-container-center">
+           <!-- Beginning location filter -->
+              <select id="neighborhoods-select" class="filter-area flex-item" name="neighborhoods" onchange="updateRestaurants()">
+                <option value="all">All Neighborhoods</option>
+              </select>
+            <!-- End location filter -->
+
+            <!-- Beginning cuisine filter -->
+              <select id="cuisines-select" class="filter-cuisine flex-item" name="cuisines" onchange="updateRestaurants()">
+                <option value="all">All Cuisines</option>
+              </select>
+            <!-- End cuisine filter -->
+          </div><!-- /.flex-container-center -->
+        </aside>
+```
+
+And then some mobile styles.
+
+```
+/* Filters */
+.filter-options {
+  background-color: #fdfdfd;
+  padding: 1.5em 3em;
+
+}
+
+.filter-title {
+  display: none;
+}
+
+.filter-area,
+.filter-cuisine {
+  background-color:  #f2f2f2;
+  border: 1px solid #dcdcdc;
+  padding: 0.3em;
+  text-align: left;
+}
+
+.filter-area {
+  margin-bottom: 1em;
+}
+```
+
+### List of Restaurants 
 
 The list of restaurants in `index.html` is rendered dynamically via javaScript and for the first restaurant it looks like this:
 
@@ -517,177 +689,6 @@ function calcAvarageRating() {
 ```
 
 TBC
-
-
-## Main Header
-
-On `index.html`, the `<header>` tag includes the app name, map and the filter section. In the `restaurant.html` it will include the app name restaurant image and average rating. I have just styled the `header` with some `box-shadow`.
-
-```
-header {
-     -webkit-box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
-  box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
-}
-
-``` 
-
-### Main Nav
-
-For start, I will use one to the font Awesome icons (utensils) in the `h1` tag and add some classes for styling (including a new `flex-container-center` class).
-
-```
-      <nav class="main-nav flex-container-center">
-        <h1 class="brand"><a href="/">
-          <i class="fas fa-utensils"></i>
-          <span>Restaurant</span> Reviews</a>
-        </h1>
-      </nav>
-``` 
-
-Now we can add the styles:
-
-```
-.flex-container,
-.flex-container-center {
-  display: flex; /* inline-flex container for all its direct children */
-    flex-flow: row wrap; /* flex-items will wrap onto multiple lines */
-}
-
-.flex-container {
-    justify-content: flex-start; /* items are evenly distributed in the line */
-}
-
-.flex-container-center {
-    justify-content: center; /* items are centered */
-}
-
-/* Navigantion */
-.main-nav {
-  height: 53px;
-  background-color: #699;
-  border-bottom: 4px solid  #fdfdfd;
-}
-
-.brand {
-  margin-top: 10px;
-  /* Google fonts Roboto, 100, 300, 400, 500 */
-  font-family: 'Roboto', sans-serif;
-  font-size: 1.1em;
-}
-
-.brand a,
-.brand a:hover {
-  font-weight: 500;
-  color: #fdfdfd;
-}
-
-.brand a span {
-  font-weight: 300;
-  margin-left: 7px;
-}
-```
-
-### Map
-
-The map in `index.html` is show at the top of the page and styled with `main-map` and `area-map` classes.
-
-```
-        <!-- Beginning map -->
-        <section id="map-container" class="main-map flex-item">
-          <div id="map" class="area-map"></div>
-        </section>
-        <!-- Ending map -->
-```
-
-The map in the `restaurant.html` is placed at the bottom of the `restaurant-container` section and styled with `restaurant-map` class.
-
-```
-          <!-- Beginning restaurant location -->
-          <aside id="map-container" class="flex-item">
-             <div id="map" class="restaurant-map"></div>
-          </aside>
-          <!-- End restaurant location -->
-```
-
-These are the basic styles:
-
-```
-/* Map (homepage) */
-#map {
-  height: 300px; /* needs to have a height to be seen */
-}
-
-.area-map,
-.restaurant-map {
-  border-left: 4px solid  #fdfdfd;
-  border-rirestaurant-mapght: 4px solid  #fdfdfd;
-}
-```
-
-### Filters
-
-Next, let's add couple of classes for the filter section.
-
-```
-        <aside class="filter-options flex-item">
-          <h2 class="filter-title">Restaurant Filter</h2>
-
-          <div class="flex-container-center">
-           <!-- Beginning location filter -->
-              <select id="neighborhoods-select" class="filter-area flex-item" name="neighborhoods" onchange="updateRestaurants()">
-                <option value="all">All Neighborhoods</option>
-              </select>
-            <!-- End location filter -->
-
-            <!-- Beginning cuisine filter -->
-              <select id="cuisines-select" class="filter-cuisine flex-item" name="cuisines" onchange="updateRestaurants()">
-                <option value="all">All Cuisines</option>
-              </select>
-            <!-- End cuisine filter -->
-          </div><!-- /.flex-container-center -->
-        </aside>
-```
-
-And then some mobile styles.
-
-```
-/* Filters */
-.filter-options {
-  background-color: #fdfdfd;
-  padding: 1.5em 3em;
-
-}
-
-.filter-title {
-  display: none;
-}
-
-.filter-area,
-.filter-cuisine {
-  background-color:  #f2f2f2;
-  border: 1px solid #dcdcdc;
-  padding: 0.3em;
-  text-align: left;
-}
-
-.filter-area {
-  margin-bottom: 1em;
-}
-```
-
-## Footer
-
-I have just added a `<br>` tag to footer text and some basic styling.
-
-```
-footer {
-  padding: 2em 0;
-  background-color: #366;
-  border-top: 1px solid  #fdfdfd;
-  font-size: 0.85em;
-  color: #fdfdfd;
-}
-```
 
 This is all for the **home page** on mobile.
 
