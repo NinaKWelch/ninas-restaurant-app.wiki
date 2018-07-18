@@ -987,6 +987,262 @@ Here we have it, the restaurant page is ready to roll!
 ![](http://res.cloudinary.com/ninaw/image/upload/c_scale,h_300/v1531822280/restaurant_reviews_10_wpyvf3.png)
 ***
 
+## Responsive layout
+
+The layout needs to adjust to different screen sizes.
+
+## Extra small mobile screens
+
+I have made one small `font-size` adjustment to screens whose width is smaller than 310px.
+
+```
+@media screen and (max-width: 310px) {
+  body {
+    font-size: 14px;
+  }
+}
+```
+
+### Small mobile screens
+
+The basic styling is made for small mobile screens, so it's ready to go!
+
+### Medium mobile screens
+
+Mobile screen widths larger than 374px (but smaller than 440px) have some style changes.
+
+```
+@media screen and (min-width: 374px) {
+  /* Restaurant listings (homepage) */
+  .listing-area {
+    font-size: 1.1em;
+    padding-bottom: 0.3em;
+  }
+
+  .listing-address {
+    font-size: 0.8em;
+    display: initial; /* Show the address on larger mobile screens */
+  }
+
+  .listing-rating {
+    padding: 0.5em 0;
+  }
+
+  .listing-reviews {
+    padding-bottom: 0.75em;
+  }
+
+  /* Restaurant info (reviews page) */
+  .opening-hours {
+    width: 38%;
+  }
+}
+```
+
+### Large mobile screens and small tablets
+
+Mobile screen and tablet widths larger than 440px have a larger font size, bigger header text and some other style changes.
+
+```
+@media screen and (min-width: 440px) {
+  /* Global styles */
+    body {
+    font-size: 18px;
+  }
+
+  /* Header */
+  .main-nav {
+     height: 62px;
+  }
+
+  .brand {
+    font-size: 1.2em;
+     margin-top: 12px;
+  }
+
+  .filter-options {
+    padding: 1.5em 4em;
+  }
+
+  /* Restaurant listing (homepage) */
+   .listing-rating {
+    padding: 0.8em 0 0.5em;
+  }
+
+  .listing-reviews {
+    font-size: 0.9em;
+  }
+}
+```
+
+## Medium tablets
+
+Tablet widths larger than 500px have some small style adjustments.
+
+```
+@media screen and (min-width: 500px) {
+  /* Header */
+  .filter-options {
+    padding: 2em 6em;
+  }
+
+  /* Restaurant reviews (reviews page) */
+  .reviews-name,
+  .reviews-date {
+    padding: 0.75em 1.25em;
+    font-size: 0.9em;
+  }
+
+  /* Restaurant info (reviews page) */
+   .opening-hours {
+      width: 33%;
+   }
+}
+```
+
+In tablet widths larger than 600px there are changes in layout. The listings are displayed side by side and styled similar to small mobile screens.
+
+```
+@media screen and (min-width: 600px) {
+  /* Restaurant listings (homepage) */
+  .restaurant-selection {
+    margin: 1.5em 0.4em 0.4em;
+  }
+
+  .restaurant-listing {
+    width: calc((100% - 10px) / 2);
+    margin-right: 10px;
+  }
+
+  .restaurant-listing:nth-of-type(2n) {
+    margin-right: 0;
+  }
+
+  .listing-name,
+  .listing-cuisine {
+    font-size: 0.75em;
+  }
+
+  .listing-area {
+    color: #699;
+    font-size: 0.9em;
+    padding-top: 0.85em;
+  }
+
+  .listing-address {
+    display: none;
+  }
+
+  .listing-rating {
+    padding: 0 0 0.5em;
+    color: #f96;
+  }
+
+  /* Restaurant info (reviews page) */
+  .opening-hours {
+    width: 26%;
+  }
+}
+```
+
+### Large tablets and smaller computer screens
+
+For tablet widths larger than 680px the map and filter options are displayed side by side.
+
+```
+@media screen and (min-width: 680px) {
+
+  .main-map {
+    width: calc((100% / 5) * 3);
+    border-bottom: 3px solid  #fdfdfd;
+  }
+
+  .filter-options {
+   width: calc((100% / 5) * 2);
+   padding: 1em 1em;
+  }
+
+   /* Restaurant listings (homepage) */
+  .listing-name,
+  .listing-cuisine {
+    font-size: 0.85em;
+  }
+
+  .listing-area {
+    font-size: 1em;
+    padding-bottom: 0;
+  }
+
+  .listing-rating {
+    padding: 0.5em 0;
+  }
+
+  .listing-reviews {
+    padding-bottom: 0.75em;
+  }
+
+  /* Restaurant info (reviews page) */
+  .opening-hours {
+    width: 23%;
+  }
+}
+```
+
+For tablet widths larger than 780px the restaurant page layout changes to two columns.
+
+```
+@media screen and (min-width: 780px) {
+  /* Restaurant reviews (reviews page) */
+  #restaurant-img {
+    display: none;
+  }
+
+  #restaurant-img-2 {
+     display: initial;
+  }
+
+  .reviews {
+    order: 2; /* Change the order of sections */
+    width: calc((100% / 5) * 3);
+    background-color:  #fdfdfd;
+    padding: 0 1.5em 1em;
+  }
+
+  .reviews-title {
+    display: initial;
+    line-height: 3em;
+    color: #f96;
+  }
+
+  /* Restaurant info (reviews page) */
+  .restaurant-info {
+    order: 1; /* Change the order of sections */
+    width: calc((100% / 5) * 2);
+    background-color: #ebebeb;
+    border-top: none;
+  }
+
+  .name {
+    color: #f96;
+  }
+
+  .opening-hours {
+    width: 55%;
+  }
+
+  .restaurant-map {
+    margin: 7%;
+    border: 2px solid  #fdfdfd;
+    -webkit-box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
+        box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
+  }
+}
+```
+
+### Medium to large computer screens
+
+
+
 ## Links
 
 - [Google Maps API Tutorial](https://developers.google.com/maps/documentation/javascript/tutorial)
