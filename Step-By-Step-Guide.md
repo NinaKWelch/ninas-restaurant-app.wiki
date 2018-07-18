@@ -699,7 +699,48 @@ This is all for the **home page** on mobile.
 ***
 
 
-## Restaurant Reviews Page
+## Restaurant Page
+
+### Breadcrumbs
+
+Let's add a class for breadcrumbs: 
+
+```
+      <ul id="breadcrumb" class="breadcrumbs flex-container">
+          <li><a href="/">Home</a></li>
+      </ul>
+```
+
+And then the styling: 
+
+```
+.breadcrumbs {
+  padding: 0.4em 1em 0.5em;
+  color: #999;
+  border-bottom: 1px solid #dcdcdc;
+}
+
+.breadcrumbs li+li:before {
+    padding: 5px;
+    content: "/\00a0";
+}
+```
+
+### Average Ratings
+
+The average rating is shown at the top of the page under the image and will show the rating in Font Awesome star icons. It needs some basic styling:
+
+```
+.ratings-overview {
+  background-color: #fdfdfd;
+  padding: 1em 0;
+  color: #f96;
+}
+
+.total-reviews {
+  color: #999;
+}
+```
 
 ### Reviews
 
@@ -764,36 +805,101 @@ createReviewHTML = (review) => {
 }
 ```
 
+Lastly, let's add the styling.
+
+```
+.reviews {
+  padding: 2em 1em 1em;
+  border-top: 1px solid #dcdcdc;
+}
+
+.reviews-title {
+  display: none;
+}
+
+.reviews-listings {
+  margin-bottom: 1em;
+  background-color: #fdfdfd;
+  border: 1px solid #dcdcdc;
+  color: #666;
+}
+
+.reviews-name,
+.reviews-text {
+  text-align: left;
+}
+
+.reviews-name,
+.reviews-date {
+  background-color: #f2f2f2;
+  padding: 0.75em;
+  font-size: 0.9em;
+}
+
+.reviews-name {
+  width: 40%;
+  font-weight: 600;
+  color: #366;
+}
+
+.reviews-date {
+  width: 60%;
+  text-align: right;
+  font-weight: 400;
+}
+
+.reviews-rating {
+  color: #f96;
+  padding: 1em 0;
+}
+
+.reviews-text {
+  padding: 0 2em 2.5em;
+}
+```
+
 ### Restaurant Info
 
-I've moved the restaurant info section and the map to the bottom of the page as this is a reviews site, so the reviews should be first. 
+I've moved the restaurant info section and the map to the bottom of the page as this is a reviews site, so the reviews should be first. To make the layout more flexible, I had to add another image that will be shown on the large screen (where the first image will be hidden).
 
-Let's add some classes. I'm also removing the `table` tag and replacing it with `div` so I can use flexbox for teh layout. 
+To render the image dynamically, I had to add it to `fillRestaurantHTML1` function in `restaurant_info.js`.
+
+```
+fillRestaurantHTML = (restaurant = self.restaurant) => {
+  ...
+  const secondImage = document.getElementById('restaurant-img-2');
+  secondImage.src = DBHelper.imageUrlForRestaurant(restaurant);
+  ...
+}
+```
+
+This is how I'd like the `html` for `restaurant-container` section to look:
 
 ```
 <!-- Beginning restaurant info -->
 <section id="restaurant-container" class="restaurant-info flex-item">
         <div class="flex-container">
+                <img id="restaurant-img-2" class="flex-item">
                 <h3 id="restaurant-name" class="name flex-item"></h3>
                 <h4 id="restaurant-cuisine" class="cuisine flex-item"></h4>
                 <address id="restaurant-address" class="address flex-item"></address>
                 <div class="opening-times flex-item">
-                                <h4>Opening times:</h4>
+                        <h4>Opening times:</h4>
 
                         <div id="restaurant-hours"></div>
                 </div><!-- /.flex-item-->
         </div><!-- /.flex-container-->
-</section>
-<!-- End restaurant info -->
 
-<!-- Beginning restaurant location -->
-<section id="map-container" class="flex-item">
-        <div id="map" class="restaurant-map"></div>
-</section>
-<!-- End restaurant location -->
+        <!-- Beginning restaurant location -->
+        <aside id="map-container" class="flex-item">
+          <div id="map" class="restaurant-map"></div>
+        </aside>
+        <!-- End restaurant location -->
+      </section>
+      <!-- End restaurant info -->
 ```
 
-For the opening times, we also need to make some changes to `restaurant_info.js`
+I have removed the `table` tag to make it easier to style the opening times. Because of this, I have changed the `td` and `tr` tags to `div` tags with flex classes in `restaurant_info.js`.
 
 ```
 fillRestaurantHoursHTML = (operatingHours = self.restaurant.operating_hours) => {
@@ -816,18 +922,26 @@ fillRestaurantHoursHTML = (operatingHours = self.restaurant.operating_hours) => 
   }
 }
 ```
-Lastly, let's add the styles:
+
+Finally, let's add the styling.
 
 ```
+#restaurant-img-2 {
+  display: none; /* this image is needed for large screens */
+}
+
 .restaurant-info {
   background-color: #fdfdfd;
   border-top: 1px solid #dcdcdc;
-  padding: 1em 1.5em;
+
 }
 
-.name,
-.opening-times {
+.name {
   padding: 0.85em 0;
+}
+
+.opening-times {
+  padding: 1em 1.5em;
 }
 
 .cuisine {
@@ -843,86 +957,28 @@ Lastly, let's add the styles:
 }
 
 .opening-times {
-  margin-left: 10%;
   color: #999;
-  font-size: 0.8em;
 }
 
 .opening-times h4,
 .weekdays,
 .opening-hours {
-  text-align: left;
-  padding: 0.5em 0;
+  font-size: 0.75em;
+  padding: 0.5em;
 }
 
 .weekdays {
-  width: 35%;
+  width: 45%;
+  text-align: right;
 }
 
 .opening-hours {
   width: 55%;
+  text-align: left;
 }
 ```
 
-### Breadcrumbs
-
-Let's add a class to breadcrumbs: 
-
-```
-<ul id="breadcrumb" class="breadcrumbs flex-container">
-        <li><a href="/">Home</a></li>
-</ul>
-```
-
-And then the styling: 
-
-```
-.breadcrumbs {
-  padding: 0.4em 1em 0.5em;
-  color: #999;
-  border-bottom: 1px solid #dcdcdc;
-}
-
-
-.breadcrumbs li+li:before {
-    padding: 5px;
-    content: "/\00a0";
-}
-```
-
-### Ratings 
-
-It would be great to see the average ration, so let's add that under the image.
-
-```
-         <aside class="ratings-overview flex-item">
-                  <i class="fas fa-star"></i>
-                  <i class="fas fa-star"></i>
-                  <i class="fas fa-star"></i>
-                  <i class="fas fa-star-half-alt"></i>
-                  <i class="far fa-star"></i>
-                  <span class="total-reviews"> ( 3 )</span>
-         </aside>
-```
-
-And some styling:
-
-```
-.ratings-overview {
-  background-color: #fdfdfd;
-  padding: 1em 0;
-  color: #f96;
-  -webkit-box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
-        box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.3);
-}
-
-.total-reviews {
-  color: #999;
-}
-
-```
-
-Here we have it, the restaurant page is ready for mobile!
+Here we have it, the restaurant page is ready to roll!
 
 ***
 ![](http://res.cloudinary.com/ninaw/image/upload/c_scale,h_300/v1531822280/restaurant_reviews_7_wmxewv.png)
