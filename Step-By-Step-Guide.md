@@ -1252,9 +1252,121 @@ There is also a small adjustment for `opening-hours` on screens larger than 880p
 ```
 
 ### Medium to large computer screens
+TODO
+
+***
+
+## Images
+
+Images need to be scaled and right size of image served.
+
+Use responsive images that adjust for the dimensions and resolution of any mobile device
+
+## Code Validation
+
+### HTLM
+
+* Use [Markup Validator](https://validator.w3.org/#validate_by_input) to check HTML
+* Use [Doiuse...?](http://doiuse.herokuapp.com/) to check HTML compatibility with older browsers
+* Use [HTML Beautifier](https://www.cleancss.com/html-beautify/) for layout consistency
+
+### CSS
+
+* Use [CSS Validator](http://jigsaw.w3.org/css-validator/validator) to parse through the code and spot any errors
+* Use [Doiuse...?](http://doiuse.herokuapp.com/) to check CSS compatibility with older browsers
+* Use [Autoprefixer](https://autoprefixer.github.io/) to add the necessary browser prefixes
+
+### JavaScript
+
+* Use [JavaScript Beautifier](https://www.danstools.com/javascript-beautify/?_ga=2.180247841.443258346.1522261839-152738041.1521654803) to check javaScript
+
+
+## Accessibility features
+
+To check what accessibility features are required, open to Chrome Developer tools and go to Audits.
+
+Choose Accessibility and see what suggestions you will get. My audit highlighted these accessibility issues:
+
+A) Image elements do not have `[alt]` attributes
+B) `<frame>` or `<iframe>` elements do not have a title
+C) Form elements do not have associated titles
+D) Background and foreground colors do not have sufficient contrast
+
+### A) Alt attributes
+
+Go to `restaurant.json` and add a new `alt` property to each restaurant object and describe the image.
+
+```
+"restaurants": [{
+    ...
+    "alt": "People dining at Mission Chinese Food restaurant",
+    ...
+```
+Now that all the restaurant objects have a descriptive `alt` attribute, it needs to be added to the HTML.
+
+Go to `main.js` and add the alt property to the image in `createRestaurantHTML` function.
+
+```
+  const image = document.createElement('img');
+  image.className = 'listing-img flex-item-3';
+  image.alt = restaurant.alt;
+  image.src = DBHelper.imageUrlForRestaurant(restaurant);
+  restaurantLink.append(image);
+```
+
+Next, go to `restaurant_info.js` and do the same for the two images in `fillRestaurantHTML` function 
+
+```
+  const image = document.getElementById('restaurant-img');
+  image.src = DBHelper.imageUrlForRestaurant(restaurant);
+  image.alt = restaurant.alt;
+
+  const secondImage = document.getElementById('restaurant-img-2');
+  secondImage.src = DBHelper.imageUrlForRestaurant(restaurant);
+  secondImage.alt = restaurant.alt;
+```
+
+### B) iFrame Title
+
+Should this be ignored?
+
+### C) Form element titles
+
+`Select` elements already have a `name` property and `option` has a `value` property. Not sure if a title is needed?
+
+### D) Background and foreground colors
+
+I'm leaving this as it is as well.
+
+***
+
+
+***
+
+## Tabindex
+
+The [https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/tabindex](Tabindex) global attribute indicates if its element can be focused, and if/where it participates in sequential keyboard navigation.
+
+Let's add `tabindex` to three elements in the `index.html`.
+
+```
+<header tabindex="0"></header>
+<aside tabindex="1"></aside>
+<main tabindex="2"></main>
+```
+
+And also three in `restaurant.html`.
+
+```
+<header tabindex="0"></header>
+<ul id="breadcrumbs" tabindex="1"></aside>
+<main tabindex="2"></main>
+```
 
 
 
+
+*****
 ## Links
 
 - [Google Maps API Tutorial](https://developers.google.com/maps/documentation/javascript/tutorial)
