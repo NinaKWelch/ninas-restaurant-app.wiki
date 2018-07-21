@@ -1328,7 +1328,11 @@ Next, go to `restaurant_info.js` and do the same for the two images in `fillRest
 
 ### B) iFrame Title
 
-Should this be ignored?
+For both of the the maps, I have added an `area-role` to clarify the purpose of the element.
+
+```
+<aside id="map-container" class="flex-item" area-role="local map">
+```
 
 ### C) Form element titles
 
@@ -1336,7 +1340,9 @@ Should this be ignored?
 
 ### D) Background and foreground colors
 
-I'm leaving this as it is as well.
+I'm leaving this as it is. I don't see the need to use more contrast in the colour scheme.
+
+After these changes, my Audit results for both pages are 89%. Which is good.
 
 ***
 
@@ -1352,7 +1358,7 @@ Let's add `tabindex` to three elements in the `index.html`.
 ```
 <header tabindex="0"></header>
 <aside tabindex="1"></aside>
-<main tabindex="2"></main>
+<main id="maincontent" tabindex="2"></main>
 ```
 
 And also three in `restaurant.html`.
@@ -1360,7 +1366,7 @@ And also three in `restaurant.html`.
 ```
 <header tabindex="0"></header>
 <ul id="breadcrumbs" tabindex="1"></aside>
-<main tabindex="2"></main>
+<main id="maincontent"  tabindex="2"></main>
 ```
 
 
