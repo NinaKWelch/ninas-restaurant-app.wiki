@@ -1396,8 +1396,8 @@ Here we can use the Listing image size for the second image as it will never be 
   image.alt = restaurant.alt;
 
   const secondImage = document.getElementById('restaurant-img-2');
-  image.srcset = DBHelper.imageUrlForListingSrcset(restaurant);
-  secondImage.src = DBHelper.imageUrlForLsiting(restaurant);
+  secondImage.srcset = DBHelper.imageUrlForListingSrcset(restaurant);
+  secondImage.src = DBHelper.imageUrlForListing(restaurant);
   secondImage.alt = restaurant.alt;
 ```
 
@@ -1533,7 +1533,7 @@ Now that the service worker is registered we can install it.
 
 Go to `sw.js` and define which resources should be cached and add a callback for the install event.
 
-For the images, I have decided to cache the 800px and 1600px images. 
+For the images, I have decided to cache all the images, but this probably isn't the best practice as it takes a lot of memory. 
 
 ```
 let rrCache = 'restaurant-reviews-cache';
@@ -1543,6 +1543,16 @@ let urlsToCache = [
 	'/restaurant.html',
 	'/css/styles.css',
 	'/data/restaurants.json',
+	'/img/1-400_md.jpg',
+	'/img/2-400_md.jpg',
+	'/img/3-400_md.jpg',
+	'/img/4-400_md.jpg',
+	'/img/5-400_md.jpg',
+	'/img/6-400_md.jpg',
+	'/img/7-400_md.jpg',
+	'/img/8-400_md.jpg',
+	'/img/9-400_md.jpg',
+	'/img/10-400_md.jpg',
 	'/img/1-800_lg.jpg',
 	'/img/2-800_lg.jpg',
 	'/img/3-800_lg.jpg',
@@ -1628,7 +1638,9 @@ Now, go back to developer tools, refresh the page and check no errors are shown 
 
 To see the cached files, go to **Network** tab and open **Cache storage*.
 
+## Remove Unused Node Modules
 
+Now that I've done everything I wanted to do with NPM and Grunt, I can remove the node modules via the command line terminal with `rm -rf node_modules/`. If I want to reinstall them later, I can run `npm install` from the project root folder.
 
 ## Code Validation
 
@@ -1663,3 +1675,4 @@ To see the cached files, go to **Network** tab and open **Cache storage*.
 - [Progressive App Builder](https://www.pwabuilder.com/)
 - [Firefox Developer Tools](https://developer.mozilla.org/en-US/docs/Tools/Responsive_Design_Mode)
 - [Responsive Images](https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images)
+- [The Service Worker Life Cycle](https://developers.google.com/web/fundamentals/primers/service-workers/lifecycle)
