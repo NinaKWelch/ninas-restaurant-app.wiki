@@ -1258,28 +1258,150 @@ TODO
 
 ## Images
 
-Images need to be scaled and right size of image served.
+The image size changes depending on the screen size and loading large images for small screen will slow down loading time. We can serve different size images with the [srcset attribute](https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images).
 
-Use responsive images that adjust for the dimensions and resolution of any mobile device
+For this website, we need three sizes of the same image: 400px, 800px and 1600px. The app will serve the images based on viewport width and pixel density.
 
-## Code Validation
+To speed up the process, you can use javaScript task runners to do this very quickly. 
 
-### HTLM
+I will use Grunt to optimise the images. To do this [Grunt](https://gruntjs.com/getting-started) must be installed globally. [imageMagic](https://www.imagemagick.org/script/index.php) or [graphicsMagic](http://www.graphicsmagick.org/) should also be installed.
 
-* Use [Markup Validator](https://validator.w3.org/#validate_by_input) to check HTML
-* Use [Doiuse...?](http://doiuse.herokuapp.com/) to check HTML compatibility with older browsers
-* Use [HTML Beautifier](https://www.cleancss.com/html-beautify/) for layout consistency
+### A) Preparing a new grunt project
 
-### CSS
+* Add a new folder to the project root directory called `img_src` and move the images there
+* Add a new file to the project root directory called `gruntfile.js`
+* Open the project root folder on the command line terminal, run `npm init` and follow the instructions to set up a `package.json` file
+* Run `npm install grunt --save-dev` to install Grunt
 
-* Use [CSS Validator](http://jigsaw.w3.org/css-validator/validator) to parse through the code and spot any errors
-* Use [Doiuse...?](http://doiuse.herokuapp.com/) to check CSS compatibility with older browsers
-* Use [Autoprefixer](https://autoprefixer.github.io/) to add the necessary browser prefixes
+### B) Processing images
 
-### JavaScript
+* Run `npm install grunt-responsive-images --save-dev` to install [grunt-responsive-images](https://www.npmjs.com/package/grunt-responsive-images)
+* Open the `gruntfile.js` and add this code:
 
-* Use [JavaScript Beautifier](https://www.danstools.com/javascript-beautify/?_ga=2.180247841.443258346.1522261839-152738041.1521654803) to check javaScript
+```
+module.exports = function (grunt) {
 
+  grunt.initConfig({
+    responsive_images: {
+      dev: {
+        options: {
+          engine: 'im',
+          sizes: [{
+            /* Change these */
+            width: 1600,
+            suffix: '_xlg',
+            quality: 100
+          },{
+            width: 800,
+            suffix: '_lg',
+            quality: 100
+          },{
+            width: 400,
+            suffix: '_md',
+            quality: 85
+          }]
+        },
+        files: [{
+          expand: true,
+          src: ['*.{gif,jpg,png}'],
+          cwd: 'img_src/',
+          dest: 'img/'
+        }]
+      }
+    },
+
+  });
+
+  grunt.loadNpmTasks('grunt-responsive-images');
+
+};
+```
+
+* Run `grunt responsive_images` to process the images
+
+Now you should have three sizes of each image in your `img` folder ie. 1-400_md.jpg, 1-800_lg.jpg and 1-1600_xlg.jpg.
+
+### C) Adding `srcset` to HTML
+
+The image size requirements are very different on the home page than the restaurant page. To use the appropriate image size, we should add two image properties to restaurant objects in `restaurants.json`. 
+
+Let's replace the `photograph` property with `listing-img` and `reviews-img`. We also need to add two `srcset` properties respectively. 
+
+**Images on homepage**
+
+* On screens smaller than 500px, the listing image covers about 40% of the screen width 
+* For screens up to 810px, the image covers bit less than 50%
+* For screen between 810px and 1100px, the image covers around 30%
+
+For normal pixel ratio, the 400px image is appropriate, but for higher ratios, we can serve the 800px image.
+
+**Images on restaurant page**
+
+* On screens smaller than 800px, the restaurant image covers 100% of the screen width 
+* For screen between 810px and 1100px, the image covers around 40%
+
+For normal pixel ratio, the 800px image is appropriate, but for higher ratios, we can serve the 1600px image.
+
+Based on these calculations, let's add the properties to all the restaurant objects.
+
+```
+"restaurants": [{
+    ...
+    "listing_img": "1-400_md.jpg",
+    "reviews_img": "1-800_lg.jpg",
+    "listing_img_srcset": "1-800_lg.jpg x2",
+    "reviews_img_srcset": "1-1600_xlg.jpg x2",
+    ...
+},
+```
+Once these have been changed, we need to change the `imageUrlForRestaurant` function in `dbhelper.js`.
+
+```
+  static imageUrlForListing(restaurant) {
+    return (`/img/${restaurant.listing_img}`);
+  }
+
+  static imageUrlForReviews(restaurant) {
+    return (`/img/${restaurant.reviews_img}`);
+  }
+
+  static imageUrlForListingSrcset(restaurant) {
+    return (`/img/${restaurant.listing_img_srcset}`);
+  }
+
+  static imageUrlForReviewsSrcset(restaurant) {
+    return (`/img/${restaurant.reviews_img_srcset}`);
+  }
+```
+
+Finally, we need to adjust `createRestaurantHTML` function in `main.js`...
+
+```
+  const image = document.createElement('img');
+  image.className = 'listing-img flex-item-3';
+  image.srcset = DBHelper.imageUrlForListingSrcset(restaurant);
+  image.src = DBHelper.imageUrlForListing(restaurant);
+  image.alt = restaurant.alt;
+  restaurantLink.append(image);
+```
+
+...and `fillRestaurantHTML` function in `restaurant_info.js`. 
+
+Here we can use the Listing image size for the second image as it will never be larger than 400px.
+
+```
+  const image = document.getElementById('restaurant-img');
+  image.srcset = DBHelper.imageUrlForReviewsSrcset(restaurant);
+  image.src = DBHelper.imageUrlForReviews(restaurant);
+  image.alt = restaurant.alt;
+
+  const secondImage = document.getElementById('restaurant-img-2');
+  image.srcset = DBHelper.imageUrlForListingSrcset(restaurant);
+  secondImage.src = DBHelper.imageUrlForLsiting(restaurant);
+  secondImage.alt = restaurant.alt;
+```
+
+Now the right size images will be served based on the image size on the page and devise pixel density.
 
 ## Accessibility features
 
@@ -1411,6 +1533,8 @@ Now that the service worker is registered we can install it.
 
 Go to `sw.js` and define which resources should be cached and add a callback for the install event.
 
+For the images, I have decided to cache the 800px and 1600px images. 
+
 ```
 let rrCache = 'restaurant-reviews-cache';
 
@@ -1419,16 +1543,26 @@ let urlsToCache = [
 	'/restaurant.html',
 	'/css/styles.css',
 	'/data/restaurants.json',
-	'/img/1.jpg',
-	'/img/2.jpg',
-	'/img/3.jpg',
-	'/img/4.jpg',
-	'/img/5.jpg',
-	'/img/6.jpg',
-	'/img/7.jpg',
-	'/img/8.jpg',
-	'/img/9.jpg',
-	'/img/10.jpg',
+	'/img/1-800_lg.jpg',
+	'/img/2-800_lg.jpg',
+	'/img/3-800_lg.jpg',
+	'/img/4-800_lg.jpg',
+	'/img/5-800_lg.jpg',
+	'/img/6-800_lg.jpg',
+	'/img/7-800_lg.jpg',
+	'/img/8-800_lg.jpg',
+	'/img/9-800_lg.jpg',
+	'/img/10-800_lg.jpg',
+	'/img/1-1600_xlg.jpg',
+	'/img/2-1600_xlg.jpg',
+	'/img/3-1600_xlg.jpg',
+	'/img/4-1600_xlg.jpg',
+	'/img/5-1600_xlg.jpg',
+	'/img/6-1600_xlg.jpg',
+	'/img/7-1600_xlg.jpg',
+	'/img/8-1600_xlg.jpg',
+	'/img/9-1600_xlg.jpg',
+	'/img/10-1600_xlg.jpg',
 	'/js/main.js',
 	'/js/restaurant_info.js',
 	'/js/dbhelper.js'
@@ -1495,6 +1629,27 @@ Now, go back to developer tools, refresh the page and check no errors are shown 
 To see the cached files, go to **Network** tab and open **Cache storage*.
 
 
+
+## Code Validation
+
+### HTLM
+
+* Use [Markup Validator](https://validator.w3.org/#validate_by_input) to check HTML
+* Use [Doiuse...?](http://doiuse.herokuapp.com/) to check HTML compatibility with older browsers
+* Use [HTML Beautifier](https://www.cleancss.com/html-beautify/) for layout consistency
+
+### CSS
+
+* Use [CSS Validator](http://jigsaw.w3.org/css-validator/validator) to parse through the code and spot any errors
+* Use [Doiuse...?](http://doiuse.herokuapp.com/) to check CSS compatibility with older browsers
+* Use [Autoprefixer](https://autoprefixer.github.io/) to add the necessary browser prefixes
+
+### JavaScript
+
+* Use [JavaScript Beautifier](https://www.danstools.com/javascript-beautify/?_ga=2.180247841.443258346.1522261839-152738041.1521654803) to check javaScript
+
+
+
 *****
 ## Links
 
@@ -1506,3 +1661,5 @@ To see the cached files, go to **Network** tab and open **Cache storage*.
 - [Progressive Web Apps - Google](https://developers.google.com/web/progressive-web-apps/)
 - [Lighthouse](https://developers.google.com/web/tools/lighthouse/)
 - [Progressive App Builder](https://www.pwabuilder.com/)
+- [Firefox Developer Tools](https://developer.mozilla.org/en-US/docs/Tools/Responsive_Design_Mode)
+- [Responsive Images](https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images)
