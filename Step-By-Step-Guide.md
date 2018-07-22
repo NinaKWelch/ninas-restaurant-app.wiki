@@ -1405,7 +1405,94 @@ if ('serviceWorker' in navigator) {
 
 Next, check that a service worker is enabled by going to [chrome://inspect/#service-workers](chrome://inspect/#service-workers) and looking for your site.
 
-### B) 
+### B) Install a Service Worker
+
+Now that the service worker is registered we can install it.
+
+Go to `sw.js` and define which resources should be cached and add a callback for the install event.
+
+```
+let rrCache = 'restaurant-reviews-cache';
+
+let urlsToCache = [
+        '/',
+	'/restaurant.html',
+	'/css/styles.css',
+	'/data/restaurants.json',
+	'/img/1.jpg',
+	'/img/2.jpg',
+	'/img/3.jpg',
+	'/img/4.jpg',
+	'/img/5.jpg',
+	'/img/6.jpg',
+	'/img/7.jpg',
+	'/img/8.jpg',
+	'/img/9.jpg',
+	'/img/10.jpg',
+	'/js/main.js',
+	'/js/restaurant_info.js',
+	'/js/dbhelper.js'
+];
+
+self.addEventListener('install', function(event) {
+  // Perform install steps
+  event.waitUntil(
+    caches.open(rrCache)
+      .then(function(cache) {
+        console.log('Opened cache');
+        return cache.addAll(urlsToCache);
+      })
+  );
+});
+```
+
+The `event.waitUntil()` method takes a promise and uses it to know how long installation takes, and whether it succeeded or not.
+
+### C) Cache and return requests
+
+After a service worker is installed and the user navigates to a different page or refreshes, we need to tell the service worker to begin receiving fetch events.
+
+```
+self.addEventListener('fetch', function(event) {
+  event.respondWith(
+    caches.match(event.request)
+      .then(function(response) {
+        // Cache hit - return response
+        if (response) {
+          return response;
+        }
+        return fetch(event.request);
+      }
+    )
+  );
+});
+```
+
+This method looks at the request and finds any cached results from any of the caches your service worker created.
+
+### D) Update a service worker
+
+There will be a point in time where your service worker will need updating. You can do this with the `activate` callback.
+
+```
+self.addEventListener('activate', function (event) {
+  event.waitUntil (
+    cache.keys().then(function (cacheNames) {
+      return Promise.all(
+	 cacheNames.filter(function (cacheName) {
+	   return cacheName.startsWith('restaurant-') && cacheName != rrCache;
+	   }).map(function(cacheName) {
+	     return cache.delete(cacheName);
+	   })
+	 );
+      })
+   );
+});
+```
+
+Now, go back to developer tools, refresh the page and check no errors are shown in **Console**.
+
+To see the cached files, go to **Network** tab and open **Cache storage*.
 
 
 *****
