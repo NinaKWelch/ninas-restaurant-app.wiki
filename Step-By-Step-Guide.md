@@ -1369,7 +1369,43 @@ And also three in `restaurant.html`.
 <main id="maincontent"  tabindex="2"></main>
 ```
 
+## Service Worker
 
+A [service worker](https://developers.google.com/web/fundamentals/primers/service-workers/) is a script that your browser runs in the background, separate from a web page, opening the door to features that don't need a web page or user interaction. The service worker allows you to support offline experiences, giving developers complete control over the experience.
+
+Service workers make extensive use of [promises](https://developers.google.com/web/fundamentals/primers/promises).
+
+Currently, service workers are supported by Chrome, Firefox and Opera. Microsoft Edge.
+
+During development you'll be able to use service worker through localhost, but to deploy it on a site you'll need to have HTTPS setup on your server (GitHub Pages are served over HTTPS). 
+
+If you want to add HTTPS to your server then you'll need to get a TLS certificate and set it up for your server. This varies depending on your setup, so check your server's documentation and be sure to check out [Mozilla's SSL config generator](https://mozilla.github.io/server-side-tls/ssl-config-generator/) for best practices.
+
+### A) Register A service worker
+
+Making sure that your users have the best first-visit experience should be a top priority. [Delaying service worker registration](https://developers.google.com/web/fundamentals/primers/service-workers/registration) until after the page has loaded during the initial visit can help ensure that. You'll still get all the benefits of having a service worker for your repeat visits.
+
+First, let's create the `sw.js` file and place it in our root folder.
+
+To register the file, add this code to `dbhelper.js`.
+
+```
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('/sw.js').then(function(registration) {
+      // Registration was successful
+      console.log('ServiceWorker registration successful with scope: ', registration.scope);
+    }, function(err) {
+      // registration failed :(
+      console.log('ServiceWorker registration failed: ', err);
+    });
+  });
+}
+```
+
+Next, check that a service worker is enabled by going to [chrome://inspect/#service-workers](chrome://inspect/#service-workers) and looking for your site.
+
+### B) 
 
 
 *****
